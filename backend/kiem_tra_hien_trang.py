@@ -107,6 +107,19 @@ class HienTrang(unittest.TestCase):
         self.assertEqual(live_result['ledger'], survey_result['ledger'])
         self.assertEqual(live_result['events'], survey_result['events'])
 
+    def test_giao_dich_den_sau_khi_c01_dong_khong_duoc_chi_thuong_va_gas(self):
+        market = Experiment('M1', 1, 2, 30000, n=3)
+        market.open = 'C01'
+        market.q = 7500
+        debt_before = market.debt
+        entries_before = len(market.entries)
+
+        market.receipt(0, 'C02', 'O', 7500, False)
+
+        self.assertEqual(market.debt, debt_before)
+        self.assertEqual(len(market.entries), entries_before)
+        self.assertEqual(market.spent, 0)
+
     def test_xac_suat_cap_nhat_doc_lap_theo_nguon(self):
         a = create_agents(3)[1]
         prior = a.success_probability('O', .5)

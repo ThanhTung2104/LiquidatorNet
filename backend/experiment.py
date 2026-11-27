@@ -78,10 +78,12 @@ class Experiment(Market):
     def receipt(self, i, opp, src, q, funding):
         agent = self.agents[i]
         previous_borrowed = agent.borrowed
+        previous_debt = self.debt
         won = not funding and self.open == opp
         reward = self.reward(q) if won else 0
         old_wallet = agent.wallet
         super().receipt(i, opp, src, q, funding)
+        won = won and self.debt < previous_debt
         if won:
             self.entry(i, 'Chênh lệch swap sau phí flash nếu có', agent.wallet - old_wallet)
         if agent.borrowed > previous_borrowed:
