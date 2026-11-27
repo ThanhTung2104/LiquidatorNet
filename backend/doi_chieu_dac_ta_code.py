@@ -29,6 +29,8 @@ def lech():
     print('  Đủ điều kiện:', registered['eligible'], '| suất/người:', registered['subsidy'])
     print('  Thực nhận:', sorted(set(subs)), '| tổng chi:', m.spent)
     assert registered['subsidy'] == 3 and subs == [3] * 30 and m.spent == 90
+    print('  Quyền vay Cr sau đăng ký:', sum(a.credit for a in m.agents), '/ 30')
+    assert all(a.credit for a in m.agents)
     print('\nBể Dp, n=30: tổng tiền gửi', sum(a.deposit for a in create_agents(30)),
           '| bể khởi tạo', Market(n=30).pools['Dp'])
     assert Market(n=30).pools['Dp'] == 110000
