@@ -51,10 +51,10 @@ export default function TestnetPanel() {
    try {
     const receipt=await tx.wait();
     if(receipt.status!==1) throw new Error('Giao dịch bị hoàn tác.');
-    setHistory(h=>h.map(x=>x.hash===tx.hash?{...x,status:'Thành công',gas:receipt.gasUsed.toString()}:x));
+    setHistory(h=>h.map(x=>x.hash===tx.hash?{...x,status:`Receipt status=${receipt.status}`,gas:receipt.gasUsed.toString(),block:receipt.blockNumber}:x));
     setMessage(`${label}: đã xác nhận thành công.`);
    } catch(error) {
-    setHistory(h=>h.map(x=>x.hash===tx.hash?{...x,status:error.receipt?.status===0?'Hoàn tác':'Cần kiểm tra explorer'}:x));
+    setHistory(h=>h.map(x=>x.hash===tx.hash?{...x,status:error.receipt?.status===0?'Receipt status=0 · Hoàn tác':'Cần kiểm tra explorer',gas:error.receipt?.gasUsed?.toString(),block:error.receipt?.blockNumber}:x));
     throw error;
    }
    await refresh(c);
@@ -83,7 +83,7 @@ export default function TestnetPanel() {
   {button('Cho phép trả Cb',c=>c.usdc.approve(c.pool.target,amount(repay,6)))}
   {button('Trả nợ Cb',c=>c.pool.repay(amount(repay,6)))}
   {button('Rút hết thế chấp',async c=>{const [p,debt]=await c.pool.getPosition(c.address);if(debt!==0n)throw new Error('Cần trả hết nợ trước khi rút.');if(p.collateralWeth===0n)throw new Error('Không còn thế chấp.');return c.pool.withdrawCollateral(p.collateralWeth);})}
-  <h2>Giao dịch trong phiên này</h2><ul>{history.map(x=><li key={x.hash}>{x.label} · {x.status} {x.gas&&`· gas ${x.gas}`} · <a href={`https://sepolia.etherscan.io/tx/${x.hash}`} target="_blank" rel="noreferrer">Xem explorer</a></li>)}</ul>
+  <h2>Giao dịch trong phiên này</h2><ul>{history.map(x=><li key={x.hash}>{x.label} · {x.status} {x.block!=null&&`· block ${x.block}`} {x.gas&&`· gas ${x.gas}`}<br/><code>{x.hash}</code> · <a href={`https://sepolia.etherscan.io/tx/${x.hash}`} target="_blank" rel="noreferrer">Xem explorer</a></li>)}</ul>
   <p>Sau khi đổi tài khoản/mạng trong MetaMask, bấm Làm mới. Lịch sử trên trang chỉ giữ trong phiên; receipt được lưu trên explorer.</p>
  </section>;
 }

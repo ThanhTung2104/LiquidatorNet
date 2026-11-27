@@ -1,0 +1,35 @@
+import argparse
+import csv
+import os
+from backend.experiment import Experiment, prepare
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('--seeds', type=int, nargs='+', default=[1, 2, 3])
+    p.add_argument('--policy', default='M0')
+    p.add_argument('--n', type=int, default=3)
+    p.add_argument('--gas', type=float, default=2)
+    p.add_argument('--out', default='du_lieu_log')
+    a = p.parse_args()
+    os.makedirs(a.out, exist_ok=True)
+    for seed in a.seeds:
+        m = Experiment(a.policy, seed, a.gas, 30000, n=a.n)
+        m.register(prepare(a.policy, a.gas, a.n))
+        r = m.finish()
+        base = os.path.join(a.out, f'log_{a.policy}_n{a.n}_seed{seed}')
+        with open(base + '_su_kien.csv', 'w', newline='', encoding='utf-8-sig') as f:
+            w = csv.writer(f); w.writerow(['ms', 'tac_nhan', 'trang_thai', 'ly_do', 'co_hoi', 'gia'])
+            for e in r['events']:
+                w.writerow([e['ms'], e['agent'], e['state'], e['reason'], e.get('opp'), e.get('price')])
+        with open(base + '_so_cai.csv', 'w', newline='', encoding='utf-8-sig') as f:
+            w = csv.writer(f); w.writerow(['ms', 'tac_nhan', 'loai', 'so_tien_usdc'])
+            for e in r['ledger']:
+                w.writerow([e['ms'], e['agent'], e['kind'], e['amount']])
+        win = [(e['ms'], e['agent']) for e in r['events'] if e['state'] == 'Thành công']
+        print(f'seed {seed}: thanh ly thanh cong {win}; no xu ly {r["processed"]}; '
+              f'mat an toan {r["unsafe"]} s; chi {r["spent"]}; pending {len(r["pending"])}')
+
+
+if __name__ == '__main__':
+    main()

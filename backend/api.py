@@ -60,7 +60,7 @@ def live_start(config: LiveCase):
                             collateral=config.collateral,debt=config.debt,
                             shallow=config.scenario=="S4")
         choices = prepare(config.mechanism,gas,config.n)
-        market.register([choice['registered'] for choice in choices])
+        market.register(choices)
         market.anchor = monotonic()
         market.sync()
         return market.snapshot()

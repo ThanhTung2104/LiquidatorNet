@@ -1,0 +1,12 @@
+/* CSS co pham vi: chi tac dong trong panel testnet, khong ghi de style chung. */
+.testnet-panel{max-width:1000px;margin:0 auto;padding:24px;background:white;border-radius:16px;overflow-wrap:anywhere;color:#182436;line-height:1.6}
+.testnet-panel h1{font-size:28px}
+.testnet-panel h2{margin-top:32px;border-top:1px solid #ddd;padding-top:20px}
+.testnet-panel button{padding:10px 16px;margin:6px;border:0;border-radius:8px;background:#1457bb;color:white;cursor:pointer}
+.testnet-panel button:disabled{opacity:.5;cursor:wait}
+.testnet-panel input{padding:10px;border:1px solid #aaa;border-radius:6px;margin:8px}
+.testnet-panel label{display:block}
+.testnet-panel [role=status]{padding:12px;background:#eaf1ff;border-radius:8px}
+.testnet-panel a{color:#1457bb}
+.testnet-scope{max-width:1000px;margin:0 auto 16px;padding:14px 18px;background:#fff7e6;border:1px solid #e0b34d;border-radius:12px;font-size:14px;line-height:1.55}
+.testnet-scope strong{display:block;margin-bottom:4px}
