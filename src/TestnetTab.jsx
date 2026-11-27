@@ -3,13 +3,19 @@ import TestnetPanel from './TestnetPanel';
 import './testnet-scoped.css';
 
 export default function TestnetTab() {
+  const isSecondDeployment =
+    new URLSearchParams(window.location.search).get('deployment') === 'second';
+
   return <>
     <div className="testnet-scope" role="note">
-      <strong>Receipt thật trên Ethereum Sepolia (chain ID 11155111) — tách khỏi mô phỏng Python</strong>
-      Phạm vi on-chain: một cơ hội C01, luồng O (vốn riêng) và Cb (vay thế chấp), mock USDC/WETH, AMM và oracle mock.
-      Năm nguồn vốn, M0/M1/M2, n = 30 tác nhân và hàng đợi FIFO với block 2 giây là mô phỏng Python, không phải chức năng đã triển khai trên chuỗi.
-      Một giao dịch chỉ được coi là thành công sau khi có receipt status = 1; thời gian và gas lấy từ receipt thực, không theo cửa sổ 24 giây.
-      Bộ O: thêm <code>?deployment=second</code> vào địa chỉ.
+      <strong>Testnet Sepolia · trạng thái và giao dịch thật, tách khỏi mô phỏng</strong>
+      <p>Chọn bộ hợp đồng cần kiểm tra. Hai bộ là các deployment riêng trên Sepolia, không chạy đồng thời trên cùng một cơ hội C01.</p>
+      <nav className="testnet-deployment-nav" aria-label="Bộ hợp đồng Sepolia">
+        <a href="./testnet.html" aria-current={!isSecondDeployment ? 'page' : undefined}>Bộ Cb</a>
+        <a href="./testnet.html?deployment=second" aria-current={isSecondDeployment ? 'page' : undefined}>Bộ O</a>
+      </nav>
+      <p>On-chain hiện có một cơ hội C01, luồng O/Cb, token, AMM và oracle mock. Năm nguồn vốn, M0/M1/M2, 1–30 tác nhân và block 2 giây thuộc mô phỏng Python, không phải tính năng on-chain.</p>
+      <p>Chỉ receipt status=1 là thành công; hash, trạng thái và gas lấy từ giao dịch Sepolia thật. Chuyển bộ hợp đồng sẽ tải đúng cấu hình deployment tương ứng.</p>
     </div>
     <TestnetPanel />
   </>;

@@ -3,13 +3,12 @@ import './top-nav.css';
 
 const links = [
   {id: 'simulation', label: 'Mô phỏng Python', href: './'},
-  {id: 'cb', label: 'Testnet Cb', href: './testnet.html'},
-  {id: 'o', label: 'Testnet O', href: './testnet.html?deployment=second'},
+  {id: 'testnet', label: 'Testnet Sepolia', href: './testnet.html'},
 ];
 
 export default function TopNav() {
   const onTestnet = window.location.pathname.endsWith('/testnet.html');
-  const active = !onTestnet ? 'simulation' : new URLSearchParams(window.location.search).get('deployment') === 'second' ? 'o' : 'cb';
+  const active = onTestnet ? 'testnet' : 'simulation';
 
   return <div className="site-switcher" role="navigation" aria-label="Chuyển trang LiquidatorNet">
     <span className="site-switcher__title">LiquidatorNet</span>

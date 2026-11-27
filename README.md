@@ -18,7 +18,7 @@ Live và khảo sát dùng chung quyết toán ở giây 24. Cb tính lãi đơn
 
 EV tại thời điểm quan sát chỉ tính lãi dự kiến trên thời gian còn lại tới giây 24; quyết toán dùng timestamp vay/trả thực trong mô phỏng.
 
-Tab Testnet Sepolia là luồng riêng: trạng thái mô phỏng không thay thế trạng thái ví/chain; giao dịch chỉ thành công khi receipt có status=1. Hash, block và gas lấy từ receipt thật. Phạm vi hợp đồng testnet không triển khai đủ 5 nguồn, M0/M1/M2 hoặc ABM 30 tác nhân. Không gửi giao dịch khi chưa xác nhận mạng/ví và chi phí test ETH.
+Testnet Sepolia là trang riêng, ngang cấp với Mô phỏng Python; trong trang Testnet có lựa chọn deployment Cb hoặc O. Hai deployment dùng cấu hình hợp đồng riêng, không dùng chung trạng thái ví/chain hay cơ hội C01. Giao dịch chỉ thành công khi receipt có status=1; hash, block và gas lấy từ receipt thật. Phạm vi hợp đồng testnet không triển khai đủ 5 nguồn, M0/M1/M2 hoặc ABM 30 tác nhân. Không gửi giao dịch khi chưa xác nhận mạng/ví và chi phí test ETH.
 
 ## Kiểm tra và tái lập
 
