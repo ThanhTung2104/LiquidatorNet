@@ -1,0 +1,32 @@
+# Dependencies and generated output
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+dist/
+dist-testnet/
+contracts/node_modules/
+contracts/artifacts/
+contracts/cache/
+contracts/types/
+contracts/coverage/
+contracts/.agents/
+contracts/.claude/
+
+# Demo evidence is shared separately as a ZIP
+Ban_giao_testnet/
+contracts/evidence/
+contracts/deployments/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*keystore*
+
+# Editor and temporary files
+*.log
+.DS_Store
+Thumbs.db

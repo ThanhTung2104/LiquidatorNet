@@ -1,0 +1,49 @@
+{
+  "network": "Sepolia",
+  "chainId": "11155111",
+  "contracts": {
+    "MockUSDC": {
+      "address": "0x66a1F27F62e78e4Af881336B7AaDa111824b085d",
+      "abi": "abi/MockUSDC.json",
+      "bytecodeSha256": "909e2b9e429c132001c86c37e8ad2d4d3a1a9dd3d44acbaa370a15c194747096"
+    },
+    "MockWETH": {
+      "address": "0xB63030e8a4F1e932F9223860Eec166D0d681907d",
+      "abi": "abi/MockWETH.json",
+      "bytecodeSha256": "56858d1088c862cc5f15904a67bdb27fa4d3fed7cb67dba434ae4ac9500f9160"
+    },
+    "MockOracle": {
+      "address": "0xC39475dC93E0E42ebEAd610a4AEbEd662d992a20",
+      "abi": "abi/MockOracle.json",
+      "bytecodeSha256": "164c82238f55b969a1178f6f9e3ffed211c01bfd95619183b11637948c98a42e"
+    },
+    "MockAMM": {
+      "address": "0xef2A2228E73afADf51A825c5b187FA0E63f581df",
+      "abi": "abi/MockAMM.json",
+      "bytecodeSha256": "e8261a23504789577a460a62d89f3e8026292dc121582d1790986cb5012006a4"
+    },
+    "CollateralFundingPool": {
+      "address": "0xBa264cf151604b07782DFf9678Aab2EF6a5F0cFE",
+      "abi": "abi/CollateralFundingPool.json",
+      "bytecodeSha256": "4eb46bf2ff00b7ff01d5f2aafed5c02afc8cad1bd2e180d29f207082ce3ff922"
+    },
+    "LiquidationExecutor": {
+      "address": "0xDdb9a6606d8F037dE29cEFcE2b7Ba06138B05871",
+      "abi": "abi/LiquidationExecutor.json",
+      "bytecodeSha256": "afdbbf290c17154740b2f6a49b5996db14f77e7e07b16f3d95d759651a2643d2"
+    }
+  },
+  "wallets": {
+    "deployer": "0x038101ce5687CE1bb8104F39C1C47d68101B2f86",
+    "borrower": "0x53673334bf233A955c26D7fa798B519227a874e2",
+    "ownFunds": "0x82c5E6140eCB348975f70a3EBA9e1d0Bde848541"
+  },
+  "explorerBaseUrl": "https://sepolia.etherscan.io",
+  "decimals": {
+    "USDC": 6,
+    "WETH": 18,
+    "oracle": 8
+  },
+  "opportunityId": 1,
+  "usableOnPublicNetwork": true
+}

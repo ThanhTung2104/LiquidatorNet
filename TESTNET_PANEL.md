@@ -1,0 +1,17 @@
+# TestnetPanel — bàn giao cho Trang
+
+Trang riêng dùng bộ hợp đồng Sepolia triển khai ngày 26/11/2026. Cấu hình và ABI công khai tại src/testnet/. Không chứa khóa riêng.
+
+Chạy tại thư mục frontend trên Windows:
+
+```powershell
+npm.cmd run dev -- --host 127.0.0.1
+```
+
+Mở địa chỉ Vite in ra, thêm /testnet.html. Dùng Chrome có MetaMask, chọn ví Cb và Ethereum Sepolia. Kết nối/làm mới để đọc số dư. Lần lượt approve WETH, gửi thế chấp, vay, approve USDC cho thanh lý, thanh lý/swap, approve trả nợ, trả nợ, rút thế chấp. Mỗi thao tác cần người dùng xác nhận trong MetaMask.
+
+C01 chỉ có một người thắng; dùng ví Cb trước sẽ đóng ID nên ví O không thể thanh lý lại cùng ID. Bộ thứ hai mở bằng `testnet.html?deployment=second`; chỉ ví Deploy của bộ này thấy nút bật/tắt lỗi swap. Chưa có nút quản trị tạo lại C01 hoặc chạy nghiệm thu tự động trên trang. Không deploy lại toàn bộ chỉ để thử nút.
+
+Build riêng: `npx vite build --config vite.testnet.config.js`. Đầu ra dist-testnet. Trang tích hợp bằng import TestnetPanel rồi render component; App.jsx chưa bị sửa. Dependency ethers@6.17.0 đã được thêm vào package frontend.
+
+Trang kiểm tra tài khoản/mạng lại trước mỗi thao tác. Sau đổi ví bấm Làm mới. Giao dịch đang chờ có hash/explorer, chỉ thành công khi receipt status=1. Lịch sử UI chưa lưu qua reload; sử dụng explorer để bàn giao bằng chứng. Slippage 1%, deadline 10 phút. Luồng Cb trên bộ thứ nhất và luồng O trên bộ thứ hai đã được nghiệm thu qua giao diện ngày 26–27/11/2026. Ca thiếu vốn, ID đóng và swap lỗi bị chặn trước khi gửi, vì vậy không có receipt thất bại trên Sepolia. Xem `Ban_giao_testnet/`.
