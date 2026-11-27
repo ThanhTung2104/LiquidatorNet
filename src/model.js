@@ -7,3 +7,9 @@ export const profiles = [
  { name:'Y',wallet:1500, deposit:5000, collateral:15 },
  { name:'Z',wallet:500, deposit:1000, collateral:1 }
 ];
+export const initialPools = n => ({
+ Dp: Array.from({length:n},(_,i)=>profiles[i%profiles.length].deposit).reduce((total,deposit)=>total+deposit,0),
+ Cb:30000,
+ Cr:30000,
+ Fl:30000
+});

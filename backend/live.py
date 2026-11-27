@@ -12,13 +12,15 @@ class Market:
         self.seed = seed
         self.simultaneous = simultaneous
         self.network = [Random(f"{seed}:L{i+1:02}") for i in range(n)]
+        self.reaction = [Random(f"{seed}:reaction:L{i+1:02}").uniform(.9, 1.1)
+                         for i in range(n)]
         self.gas = gas
         self.price = 2000
         self.collateral, self.debt = collateral, debt
         self.x, self.y = (100., 200000.) if shallow else (1000., 2000000.)
-        self.pools = dict(Dp=11000, Cb=30000, Cr=30000, Fl=flash)
         phases = [750,450,150] if reverse else [150,450,750]
         self.agents = create_agents(n, phases)
+        self.pools = dict(Dp=sum(a.deposit for a in self.agents), Cb=30000, Cr=30000, Fl=flash)
         self.pending, self.tried = {}, {}
         self.events, self.queue = [], []
         self.serial = self.number = self.ms = 0
@@ -59,21 +61,24 @@ class Market:
         self.tried[i]=self.open
         amount=self.q*1.05/self.price
         revenue=swap_output(amount,self.x,self.y)
-        rows=a.options(self.q,revenue,self.pools,self.gas,self.price)
+        rows=a.options(self.q,revenue,self.pools,self.gas,self.price,
+                       remaining_ms=24000-self.ms)
         best=max((r for r in rows if r['ev'] is not None),key=lambda r:r['ev'],default=None)
         src=best['source'] if best and best['ev']>0 else ''
         state=('Huy động vốn' if src in ('Dp','Cb','Cr') else 'Sẵn sàng') if src else 'Đứng ngoài'
         self.log(a.name,state,('EV cao nhất: '+src) if src else 'Không có EV dương',
-                 self.open,options=rows,wallet=a.wallet,debt=a.borrowed,q=self.q)
+                 self.open,options=rows,wallet=a.wallet,debt=a.borrowed,
+                 debt_cb=a.borrowed_cb,debt_cr=a.borrowed_cr,q=self.q)
         if src:
             self.pending[i]=self.open
-            self.schedule(self.ms+100,2,'send',i,self.open,src,self.q,src in ('Dp','Cb','Cr'))
+            reaction_ms=int(100*self.reaction[i])
+            self.schedule(self.ms+reaction_ms,2,'send',i,self.open,src,self.q,src in ('Dp','Cb','Cr'))
 
     def receipt(self,i,opp,src,q,funding):
         a=self.agents[i]
         self.pending.pop(i,None)
         if funding:
-            amount=max(0,q-a.wallet) if src=='Dp' else q
+            amount=max(0,q-a.wallet) if src in ('Dp','Cb','Cr') else q
             if self.pools[src]<amount:
                 self.log(a.name,'Hoàn tác','Bể thiếu vốn',opp)
                 return
@@ -83,6 +88,11 @@ class Market:
                 a.deposit-=amount
             else:
                 a.borrowed+=amount
+                a.wallet+=amount
+                if src=='Cb':
+                    a.borrowed_cb+=amount
+                else:
+                    a.borrowed_cr+=amount
             self.log(a.name,'Sẵn sàng','Đã nhận vốn; kiểm tra lại cơ hội',opp,wallet=a.wallet,debt=a.borrowed)
             if self.open==opp:
                 self.pending[i]=opp
@@ -90,6 +100,7 @@ class Market:
             return
         if self.open!=opp:
             self.log(a.name,'Hoàn tác','Cơ hội đã đóng trước giao dịch này',opp)
+            a.record_attempt(src, False)
             return
         seized=q*1.05/self.price
         revenue=swap_output(seized,self.x,self.y)
@@ -99,12 +110,16 @@ class Market:
         self.x+=seized
         self.y-=revenue
         a.wallet+=revenue-q-fee
-        self.log(a.name,'Thành công','Thanh lý qua '+src,opp,wallet=a.wallet,debt=a.borrowed,q=q)
+        a.record_attempt(src, True)
+        self.log(a.name,'Thành công','Thanh lý qua '+src,opp,wallet=a.wallet,
+                 debt=a.borrowed,debt_cb=a.borrowed_cb,debt_cr=a.borrowed_cr,q=q)
         self.open=None
         self.open_if_unsafe()
 
     def advance(self,target):
         while self.queue and self.queue[0][0]<=target:
+            next_ms=self.queue[0][0]
+            self.on_interval(self.ms,next_ms)
             self.ms,_,_,kind,args=heappop(self.queue)
             if kind=='price':
                 price,=args
@@ -133,7 +148,11 @@ class Market:
                 self.schedule((self.ms//2000+1)*2000,0,'receipt',*args)
             else:
                 self.receipt(*args)
+        self.on_interval(self.ms,target)
         self.ms=target
+
+    def on_interval(self,start,end):
+        pass
 
     def sync(self):
         if self.running:

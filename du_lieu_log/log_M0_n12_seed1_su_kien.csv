@@ -1,0 +1,378 @@
+﻿ms,tac_nhan,trang_thai,ly_do,co_hoi,gia
+0,Oracle,Cập nhật giá,1800.0 USDC/WETH,,1800.0
+0,Oracle,Mở cơ hội,Khoản vay dưới ngưỡng an toàn,C01,1800.0
+0,L01,Quan sát,Đọc trạng thái khoản vay và các bể vốn,C01,1800.0
+0,L01,Sẵn sàng,EV cao nhất: O,C01,1800.0
+0,L02,Quan sát,Đọc trạng thái khoản vay và các bể vốn,C01,1800.0
+0,L02,Sẵn sàng,EV cao nhất: Fl,C01,1800.0
+0,L03,Quan sát,Đọc trạng thái khoản vay và các bể vốn,C01,1800.0
+0,L03,Sẵn sàng,EV cao nhất: Fl,C01,1800.0
+0,L04,Quan sát,Đọc trạng thái khoản vay và các bể vốn,C01,1800.0
+0,L04,Sẵn sàng,EV cao nhất: O,C01,1800.0
+0,L05,Quan sát,Đọc trạng thái khoản vay và các bể vốn,C01,1800.0
+0,L05,Sẵn sàng,EV cao nhất: Fl,C01,1800.0
+0,L06,Quan sát,Đọc trạng thái khoản vay và các bể vốn,C01,1800.0
+0,L06,Sẵn sàng,EV cao nhất: Fl,C01,1800.0
+0,L07,Quan sát,Đọc trạng thái khoản vay và các bể vốn,C01,1800.0
+0,L07,Sẵn sàng,EV cao nhất: O,C01,1800.0
+0,L08,Quan sát,Đọc trạng thái khoản vay và các bể vốn,C01,1800.0
+0,L08,Sẵn sàng,EV cao nhất: Fl,C01,1800.0
+0,L09,Quan sát,Đọc trạng thái khoản vay và các bể vốn,C01,1800.0
+0,L09,Sẵn sàng,EV cao nhất: Fl,C01,1800.0
+0,L10,Quan sát,Đọc trạng thái khoản vay và các bể vốn,C01,1800.0
+0,L10,Sẵn sàng,EV cao nhất: O,C01,1800.0
+0,L11,Quan sát,Đọc trạng thái khoản vay và các bể vốn,C01,1800.0
+0,L11,Sẵn sàng,EV cao nhất: Fl,C01,1800.0
+0,L12,Quan sát,Đọc trạng thái khoản vay và các bể vốn,C01,1800.0
+0,L12,Sẵn sàng,EV cao nhất: Fl,C01,1800.0
+93,L06,Chờ xác nhận,Gửi yêu cầu Fl,C01,1800.0
+94,L03,Chờ xác nhận,Gửi yêu cầu Fl,C01,1800.0
+97,L02,Chờ xác nhận,Gửi yêu cầu Fl,C01,1800.0
+98,L01,Chờ xác nhận,Gửi yêu cầu O,C01,1800.0
+101,L04,Chờ xác nhận,Gửi yêu cầu O,C01,1800.0
+104,L11,Chờ xác nhận,Gửi yêu cầu Fl,C01,1800.0
+105,L05,Chờ xác nhận,Gửi yêu cầu Fl,C01,1800.0
+105,L07,Chờ xác nhận,Gửi yêu cầu O,C01,1800.0
+107,L09,Chờ xác nhận,Gửi yêu cầu Fl,C01,1800.0
+107,L10,Chờ xác nhận,Gửi yêu cầu O,C01,1800.0
+108,L12,Chờ xác nhận,Gửi yêu cầu Fl,C01,1800.0
+109,L08,Chờ xác nhận,Gửi yêu cầu Fl,C01,1800.0
+133,L02,Đến hàng chờ,Yêu cầu Fl đến node mô phỏng,C01,1800.0
+211,L06,Đến hàng chờ,Yêu cầu Fl đến node mô phỏng,C01,1800.0
+216,L01,Đến hàng chờ,Yêu cầu O đến node mô phỏng,C01,1800.0
+236,L08,Đến hàng chờ,Yêu cầu Fl đến node mô phỏng,C01,1800.0
+238,L12,Đến hàng chờ,Yêu cầu Fl đến node mô phỏng,C01,1800.0
+252,L03,Đến hàng chờ,Yêu cầu Fl đến node mô phỏng,C01,1800.0
+253,L09,Đến hàng chờ,Yêu cầu Fl đến node mô phỏng,C01,1800.0
+254,L05,Đến hàng chờ,Yêu cầu Fl đến node mô phỏng,C01,1800.0
+256,L11,Đến hàng chờ,Yêu cầu Fl đến node mô phỏng,C01,1800.0
+284,L04,Đến hàng chờ,Yêu cầu O đến node mô phỏng,C01,1800.0
+284,L07,Đến hàng chờ,Yêu cầu O đến node mô phỏng,C01,1800.0
+296,L10,Đến hàng chờ,Yêu cầu O đến node mô phỏng,C01,1800.0
+2000,L02,Thành công,Thanh lý qua Fl,C01,1800.0
+2000,L06,Hoàn tác,Cơ hội đã đóng trước giao dịch này,C01,1800.0
+2000,L01,Hoàn tác,Cơ hội đã đóng trước giao dịch này,C01,1800.0
+2000,L08,Hoàn tác,Cơ hội đã đóng trước giao dịch này,C01,1800.0
+2000,L12,Hoàn tác,Cơ hội đã đóng trước giao dịch này,C01,1800.0
+2000,L03,Hoàn tác,Cơ hội đã đóng trước giao dịch này,C01,1800.0
+2000,L09,Hoàn tác,Cơ hội đã đóng trước giao dịch này,C01,1800.0
+2000,L05,Hoàn tác,Cơ hội đã đóng trước giao dịch này,C01,1800.0
+2000,L11,Hoàn tác,Cơ hội đã đóng trước giao dịch này,C01,1800.0
+2000,L04,Hoàn tác,Cơ hội đã đóng trước giao dịch này,C01,1800.0
+2000,L07,Hoàn tác,Cơ hội đã đóng trước giao dịch này,C01,1800.0
+2000,L10,Hoàn tác,Cơ hội đã đóng trước giao dịch này,C01,1800.0
+2000,L01,Quan sát,Chờ cơ hội mới,,1800.0
+2000,L02,Quan sát,Chờ cơ hội mới,,1800.0
+2000,L03,Quan sát,Chờ cơ hội mới,,1800.0
+2000,L04,Quan sát,Chờ cơ hội mới,,1800.0
+2000,L05,Quan sát,Chờ cơ hội mới,,1800.0
+2000,L06,Quan sát,Chờ cơ hội mới,,1800.0
+2000,L07,Quan sát,Chờ cơ hội mới,,1800.0
+2000,L08,Quan sát,Chờ cơ hội mới,,1800.0
+2000,L09,Quan sát,Chờ cơ hội mới,,1800.0
+2000,L10,Quan sát,Chờ cơ hội mới,,1800.0
+2000,L11,Quan sát,Chờ cơ hội mới,,1800.0
+2000,L12,Quan sát,Chờ cơ hội mới,,1800.0
+3000,L01,Quan sát,Chờ cơ hội mới,,1800.0
+3000,L02,Quan sát,Chờ cơ hội mới,,1800.0
+3000,L03,Quan sát,Chờ cơ hội mới,,1800.0
+3000,L04,Quan sát,Chờ cơ hội mới,,1800.0
+3000,L05,Quan sát,Chờ cơ hội mới,,1800.0
+3000,L06,Quan sát,Chờ cơ hội mới,,1800.0
+3000,L07,Quan sát,Chờ cơ hội mới,,1800.0
+3000,L08,Quan sát,Chờ cơ hội mới,,1800.0
+3000,L09,Quan sát,Chờ cơ hội mới,,1800.0
+3000,L10,Quan sát,Chờ cơ hội mới,,1800.0
+3000,L11,Quan sát,Chờ cơ hội mới,,1800.0
+3000,L12,Quan sát,Chờ cơ hội mới,,1800.0
+4000,L01,Quan sát,Chờ cơ hội mới,,1800.0
+4000,L02,Quan sát,Chờ cơ hội mới,,1800.0
+4000,L03,Quan sát,Chờ cơ hội mới,,1800.0
+4000,L04,Quan sát,Chờ cơ hội mới,,1800.0
+4000,L05,Quan sát,Chờ cơ hội mới,,1800.0
+4000,L06,Quan sát,Chờ cơ hội mới,,1800.0
+4000,L07,Quan sát,Chờ cơ hội mới,,1800.0
+4000,L08,Quan sát,Chờ cơ hội mới,,1800.0
+4000,L09,Quan sát,Chờ cơ hội mới,,1800.0
+4000,L10,Quan sát,Chờ cơ hội mới,,1800.0
+4000,L11,Quan sát,Chờ cơ hội mới,,1800.0
+4000,L12,Quan sát,Chờ cơ hội mới,,1800.0
+5000,L01,Quan sát,Chờ cơ hội mới,,1800.0
+5000,L02,Quan sát,Chờ cơ hội mới,,1800.0
+5000,L03,Quan sát,Chờ cơ hội mới,,1800.0
+5000,L04,Quan sát,Chờ cơ hội mới,,1800.0
+5000,L05,Quan sát,Chờ cơ hội mới,,1800.0
+5000,L06,Quan sát,Chờ cơ hội mới,,1800.0
+5000,L07,Quan sát,Chờ cơ hội mới,,1800.0
+5000,L08,Quan sát,Chờ cơ hội mới,,1800.0
+5000,L09,Quan sát,Chờ cơ hội mới,,1800.0
+5000,L10,Quan sát,Chờ cơ hội mới,,1800.0
+5000,L11,Quan sát,Chờ cơ hội mới,,1800.0
+5000,L12,Quan sát,Chờ cơ hội mới,,1800.0
+6000,L01,Quan sát,Chờ cơ hội mới,,1800.0
+6000,L02,Quan sát,Chờ cơ hội mới,,1800.0
+6000,L03,Quan sát,Chờ cơ hội mới,,1800.0
+6000,L04,Quan sát,Chờ cơ hội mới,,1800.0
+6000,L05,Quan sát,Chờ cơ hội mới,,1800.0
+6000,L06,Quan sát,Chờ cơ hội mới,,1800.0
+6000,L07,Quan sát,Chờ cơ hội mới,,1800.0
+6000,L08,Quan sát,Chờ cơ hội mới,,1800.0
+6000,L09,Quan sát,Chờ cơ hội mới,,1800.0
+6000,L10,Quan sát,Chờ cơ hội mới,,1800.0
+6000,L11,Quan sát,Chờ cơ hội mới,,1800.0
+6000,L12,Quan sát,Chờ cơ hội mới,,1800.0
+7000,L01,Quan sát,Chờ cơ hội mới,,1800.0
+7000,L02,Quan sát,Chờ cơ hội mới,,1800.0
+7000,L03,Quan sát,Chờ cơ hội mới,,1800.0
+7000,L04,Quan sát,Chờ cơ hội mới,,1800.0
+7000,L05,Quan sát,Chờ cơ hội mới,,1800.0
+7000,L06,Quan sát,Chờ cơ hội mới,,1800.0
+7000,L07,Quan sát,Chờ cơ hội mới,,1800.0
+7000,L08,Quan sát,Chờ cơ hội mới,,1800.0
+7000,L09,Quan sát,Chờ cơ hội mới,,1800.0
+7000,L10,Quan sát,Chờ cơ hội mới,,1800.0
+7000,L11,Quan sát,Chờ cơ hội mới,,1800.0
+7000,L12,Quan sát,Chờ cơ hội mới,,1800.0
+8000,Oracle,Cập nhật giá,1700.0 USDC/WETH,,1700.0
+8000,L01,Quan sát,Chờ cơ hội mới,,1700.0
+8000,L02,Quan sát,Chờ cơ hội mới,,1700.0
+8000,L03,Quan sát,Chờ cơ hội mới,,1700.0
+8000,L04,Quan sát,Chờ cơ hội mới,,1700.0
+8000,L05,Quan sát,Chờ cơ hội mới,,1700.0
+8000,L06,Quan sát,Chờ cơ hội mới,,1700.0
+8000,L07,Quan sát,Chờ cơ hội mới,,1700.0
+8000,L08,Quan sát,Chờ cơ hội mới,,1700.0
+8000,L09,Quan sát,Chờ cơ hội mới,,1700.0
+8000,L10,Quan sát,Chờ cơ hội mới,,1700.0
+8000,L11,Quan sát,Chờ cơ hội mới,,1700.0
+8000,L12,Quan sát,Chờ cơ hội mới,,1700.0
+9000,L01,Quan sát,Chờ cơ hội mới,,1700.0
+9000,L02,Quan sát,Chờ cơ hội mới,,1700.0
+9000,L03,Quan sát,Chờ cơ hội mới,,1700.0
+9000,L04,Quan sát,Chờ cơ hội mới,,1700.0
+9000,L05,Quan sát,Chờ cơ hội mới,,1700.0
+9000,L06,Quan sát,Chờ cơ hội mới,,1700.0
+9000,L07,Quan sát,Chờ cơ hội mới,,1700.0
+9000,L08,Quan sát,Chờ cơ hội mới,,1700.0
+9000,L09,Quan sát,Chờ cơ hội mới,,1700.0
+9000,L10,Quan sát,Chờ cơ hội mới,,1700.0
+9000,L11,Quan sát,Chờ cơ hội mới,,1700.0
+9000,L12,Quan sát,Chờ cơ hội mới,,1700.0
+10000,L01,Quan sát,Chờ cơ hội mới,,1700.0
+10000,L02,Quan sát,Chờ cơ hội mới,,1700.0
+10000,L03,Quan sát,Chờ cơ hội mới,,1700.0
+10000,L04,Quan sát,Chờ cơ hội mới,,1700.0
+10000,L05,Quan sát,Chờ cơ hội mới,,1700.0
+10000,L06,Quan sát,Chờ cơ hội mới,,1700.0
+10000,L07,Quan sát,Chờ cơ hội mới,,1700.0
+10000,L08,Quan sát,Chờ cơ hội mới,,1700.0
+10000,L09,Quan sát,Chờ cơ hội mới,,1700.0
+10000,L10,Quan sát,Chờ cơ hội mới,,1700.0
+10000,L11,Quan sát,Chờ cơ hội mới,,1700.0
+10000,L12,Quan sát,Chờ cơ hội mới,,1700.0
+11000,L01,Quan sát,Chờ cơ hội mới,,1700.0
+11000,L02,Quan sát,Chờ cơ hội mới,,1700.0
+11000,L03,Quan sát,Chờ cơ hội mới,,1700.0
+11000,L04,Quan sát,Chờ cơ hội mới,,1700.0
+11000,L05,Quan sát,Chờ cơ hội mới,,1700.0
+11000,L06,Quan sát,Chờ cơ hội mới,,1700.0
+11000,L07,Quan sát,Chờ cơ hội mới,,1700.0
+11000,L08,Quan sát,Chờ cơ hội mới,,1700.0
+11000,L09,Quan sát,Chờ cơ hội mới,,1700.0
+11000,L10,Quan sát,Chờ cơ hội mới,,1700.0
+11000,L11,Quan sát,Chờ cơ hội mới,,1700.0
+11000,L12,Quan sát,Chờ cơ hội mới,,1700.0
+12000,L01,Quan sát,Chờ cơ hội mới,,1700.0
+12000,L02,Quan sát,Chờ cơ hội mới,,1700.0
+12000,L03,Quan sát,Chờ cơ hội mới,,1700.0
+12000,L04,Quan sát,Chờ cơ hội mới,,1700.0
+12000,L05,Quan sát,Chờ cơ hội mới,,1700.0
+12000,L06,Quan sát,Chờ cơ hội mới,,1700.0
+12000,L07,Quan sát,Chờ cơ hội mới,,1700.0
+12000,L08,Quan sát,Chờ cơ hội mới,,1700.0
+12000,L09,Quan sát,Chờ cơ hội mới,,1700.0
+12000,L10,Quan sát,Chờ cơ hội mới,,1700.0
+12000,L11,Quan sát,Chờ cơ hội mới,,1700.0
+12000,L12,Quan sát,Chờ cơ hội mới,,1700.0
+13000,L01,Quan sát,Chờ cơ hội mới,,1700.0
+13000,L02,Quan sát,Chờ cơ hội mới,,1700.0
+13000,L03,Quan sát,Chờ cơ hội mới,,1700.0
+13000,L04,Quan sát,Chờ cơ hội mới,,1700.0
+13000,L05,Quan sát,Chờ cơ hội mới,,1700.0
+13000,L06,Quan sát,Chờ cơ hội mới,,1700.0
+13000,L07,Quan sát,Chờ cơ hội mới,,1700.0
+13000,L08,Quan sát,Chờ cơ hội mới,,1700.0
+13000,L09,Quan sát,Chờ cơ hội mới,,1700.0
+13000,L10,Quan sát,Chờ cơ hội mới,,1700.0
+13000,L11,Quan sát,Chờ cơ hội mới,,1700.0
+13000,L12,Quan sát,Chờ cơ hội mới,,1700.0
+14000,L01,Quan sát,Chờ cơ hội mới,,1700.0
+14000,L02,Quan sát,Chờ cơ hội mới,,1700.0
+14000,L03,Quan sát,Chờ cơ hội mới,,1700.0
+14000,L04,Quan sát,Chờ cơ hội mới,,1700.0
+14000,L05,Quan sát,Chờ cơ hội mới,,1700.0
+14000,L06,Quan sát,Chờ cơ hội mới,,1700.0
+14000,L07,Quan sát,Chờ cơ hội mới,,1700.0
+14000,L08,Quan sát,Chờ cơ hội mới,,1700.0
+14000,L09,Quan sát,Chờ cơ hội mới,,1700.0
+14000,L10,Quan sát,Chờ cơ hội mới,,1700.0
+14000,L11,Quan sát,Chờ cơ hội mới,,1700.0
+14000,L12,Quan sát,Chờ cơ hội mới,,1700.0
+15000,L01,Quan sát,Chờ cơ hội mới,,1700.0
+15000,L02,Quan sát,Chờ cơ hội mới,,1700.0
+15000,L03,Quan sát,Chờ cơ hội mới,,1700.0
+15000,L04,Quan sát,Chờ cơ hội mới,,1700.0
+15000,L05,Quan sát,Chờ cơ hội mới,,1700.0
+15000,L06,Quan sát,Chờ cơ hội mới,,1700.0
+15000,L07,Quan sát,Chờ cơ hội mới,,1700.0
+15000,L08,Quan sát,Chờ cơ hội mới,,1700.0
+15000,L09,Quan sát,Chờ cơ hội mới,,1700.0
+15000,L10,Quan sát,Chờ cơ hội mới,,1700.0
+15000,L11,Quan sát,Chờ cơ hội mới,,1700.0
+15000,L12,Quan sát,Chờ cơ hội mới,,1700.0
+16000,Oracle,Cập nhật giá,1600.0 USDC/WETH,,1600.0
+16000,Oracle,Mở cơ hội,Khoản vay dưới ngưỡng an toàn,C02,1600.0
+16000,L01,Quan sát,Đọc trạng thái khoản vay và các bể vốn,C02,1600.0
+16000,L01,Sẵn sàng,EV cao nhất: Fl,C02,1600.0
+16000,L02,Quan sát,Đọc trạng thái khoản vay và các bể vốn,C02,1600.0
+16000,L02,Sẵn sàng,EV cao nhất: Fl,C02,1600.0
+16000,L03,Quan sát,Đọc trạng thái khoản vay và các bể vốn,C02,1600.0
+16000,L03,Sẵn sàng,EV cao nhất: Fl,C02,1600.0
+16000,L04,Quan sát,Đọc trạng thái khoản vay và các bể vốn,C02,1600.0
+16000,L04,Sẵn sàng,EV cao nhất: Fl,C02,1600.0
+16000,L05,Quan sát,Đọc trạng thái khoản vay và các bể vốn,C02,1600.0
+16000,L05,Huy động vốn,EV cao nhất: Dp,C02,1600.0
+16000,L06,Quan sát,Đọc trạng thái khoản vay và các bể vốn,C02,1600.0
+16000,L06,Sẵn sàng,EV cao nhất: Fl,C02,1600.0
+16000,L07,Quan sát,Đọc trạng thái khoản vay và các bể vốn,C02,1600.0
+16000,L07,Sẵn sàng,EV cao nhất: Fl,C02,1600.0
+16000,L08,Quan sát,Đọc trạng thái khoản vay và các bể vốn,C02,1600.0
+16000,L08,Huy động vốn,EV cao nhất: Dp,C02,1600.0
+16000,L09,Quan sát,Đọc trạng thái khoản vay và các bể vốn,C02,1600.0
+16000,L09,Sẵn sàng,EV cao nhất: Fl,C02,1600.0
+16000,L10,Quan sát,Đọc trạng thái khoản vay và các bể vốn,C02,1600.0
+16000,L10,Sẵn sàng,EV cao nhất: Fl,C02,1600.0
+16000,L11,Quan sát,Đọc trạng thái khoản vay và các bể vốn,C02,1600.0
+16000,L11,Huy động vốn,EV cao nhất: Dp,C02,1600.0
+16000,L12,Quan sát,Đọc trạng thái khoản vay và các bể vốn,C02,1600.0
+16000,L12,Sẵn sàng,EV cao nhất: Fl,C02,1600.0
+16093,L06,Chờ xác nhận,Gửi yêu cầu Fl,C02,1600.0
+16094,L03,Chờ xác nhận,Gửi yêu cầu Fl,C02,1600.0
+16097,L02,Chờ xác nhận,Gửi yêu cầu Fl,C02,1600.0
+16098,L01,Chờ xác nhận,Gửi yêu cầu Fl,C02,1600.0
+16101,L04,Chờ xác nhận,Gửi yêu cầu Fl,C02,1600.0
+16104,L11,Huy động vốn,Gửi yêu cầu Dp,C02,1600.0
+16105,L05,Huy động vốn,Gửi yêu cầu Dp,C02,1600.0
+16105,L07,Chờ xác nhận,Gửi yêu cầu Fl,C02,1600.0
+16107,L09,Chờ xác nhận,Gửi yêu cầu Fl,C02,1600.0
+16107,L10,Chờ xác nhận,Gửi yêu cầu Fl,C02,1600.0
+16108,L12,Chờ xác nhận,Gửi yêu cầu Fl,C02,1600.0
+16109,L08,Huy động vốn,Gửi yêu cầu Dp,C02,1600.0
+16120,L03,Đến hàng chờ,Yêu cầu Fl đến node mô phỏng,C02,1600.0
+16146,L11,Đến hàng chờ,Yêu cầu Dp đến node mô phỏng,C02,1600.0
+16157,L06,Đến hàng chờ,Yêu cầu Fl đến node mô phỏng,C02,1600.0
+16158,L05,Đến hàng chờ,Yêu cầu Dp đến node mô phỏng,C02,1600.0
+16188,L07,Đến hàng chờ,Yêu cầu Fl đến node mô phỏng,C02,1600.0
+16194,L09,Đến hàng chờ,Yêu cầu Fl đến node mô phỏng,C02,1600.0
+16225,L01,Đến hàng chờ,Yêu cầu Fl đến node mô phỏng,C02,1600.0
+16238,L04,Đến hàng chờ,Yêu cầu Fl đến node mô phỏng,C02,1600.0
+16252,L02,Đến hàng chờ,Yêu cầu Fl đến node mô phỏng,C02,1600.0
+16287,L10,Đến hàng chờ,Yêu cầu Fl đến node mô phỏng,C02,1600.0
+16287,L08,Đến hàng chờ,Yêu cầu Dp đến node mô phỏng,C02,1600.0
+16293,L12,Đến hàng chờ,Yêu cầu Fl đến node mô phỏng,C02,1600.0
+18000,L03,Thành công,Thanh lý qua Fl,C02,1600.0
+18000,L11,Sẵn sàng,Đã nhận vốn; kiểm tra lại cơ hội,C02,1600.0
+18000,L06,Hoàn tác,Cơ hội đã đóng trước giao dịch này,C02,1600.0
+18000,L05,Sẵn sàng,Đã nhận vốn; kiểm tra lại cơ hội,C02,1600.0
+18000,L07,Hoàn tác,Cơ hội đã đóng trước giao dịch này,C02,1600.0
+18000,L09,Hoàn tác,Cơ hội đã đóng trước giao dịch này,C02,1600.0
+18000,L01,Hoàn tác,Cơ hội đã đóng trước giao dịch này,C02,1600.0
+18000,L04,Hoàn tác,Cơ hội đã đóng trước giao dịch này,C02,1600.0
+18000,L02,Hoàn tác,Cơ hội đã đóng trước giao dịch này,C02,1600.0
+18000,L10,Hoàn tác,Cơ hội đã đóng trước giao dịch này,C02,1600.0
+18000,L08,Sẵn sàng,Đã nhận vốn; kiểm tra lại cơ hội,C02,1600.0
+18000,L12,Hoàn tác,Cơ hội đã đóng trước giao dịch này,C02,1600.0
+18000,L01,Quan sát,Chờ cơ hội mới,,1600.0
+18000,L02,Quan sát,Chờ cơ hội mới,,1600.0
+18000,L03,Quan sát,Chờ cơ hội mới,,1600.0
+18000,L04,Quan sát,Chờ cơ hội mới,,1600.0
+18000,L05,Quan sát,Chờ cơ hội mới,,1600.0
+18000,L06,Quan sát,Chờ cơ hội mới,,1600.0
+18000,L07,Quan sát,Chờ cơ hội mới,,1600.0
+18000,L08,Quan sát,Chờ cơ hội mới,,1600.0
+18000,L09,Quan sát,Chờ cơ hội mới,,1600.0
+18000,L10,Quan sát,Chờ cơ hội mới,,1600.0
+18000,L11,Quan sát,Chờ cơ hội mới,,1600.0
+18000,L12,Quan sát,Chờ cơ hội mới,,1600.0
+19000,L01,Quan sát,Chờ cơ hội mới,,1600.0
+19000,L02,Quan sát,Chờ cơ hội mới,,1600.0
+19000,L03,Quan sát,Chờ cơ hội mới,,1600.0
+19000,L04,Quan sát,Chờ cơ hội mới,,1600.0
+19000,L05,Quan sát,Chờ cơ hội mới,,1600.0
+19000,L06,Quan sát,Chờ cơ hội mới,,1600.0
+19000,L07,Quan sát,Chờ cơ hội mới,,1600.0
+19000,L08,Quan sát,Chờ cơ hội mới,,1600.0
+19000,L09,Quan sát,Chờ cơ hội mới,,1600.0
+19000,L10,Quan sát,Chờ cơ hội mới,,1600.0
+19000,L11,Quan sát,Chờ cơ hội mới,,1600.0
+19000,L12,Quan sát,Chờ cơ hội mới,,1600.0
+20000,L01,Quan sát,Chờ cơ hội mới,,1600.0
+20000,L02,Quan sát,Chờ cơ hội mới,,1600.0
+20000,L03,Quan sát,Chờ cơ hội mới,,1600.0
+20000,L04,Quan sát,Chờ cơ hội mới,,1600.0
+20000,L05,Quan sát,Chờ cơ hội mới,,1600.0
+20000,L06,Quan sát,Chờ cơ hội mới,,1600.0
+20000,L07,Quan sát,Chờ cơ hội mới,,1600.0
+20000,L08,Quan sát,Chờ cơ hội mới,,1600.0
+20000,L09,Quan sát,Chờ cơ hội mới,,1600.0
+20000,L10,Quan sát,Chờ cơ hội mới,,1600.0
+20000,L11,Quan sát,Chờ cơ hội mới,,1600.0
+20000,L12,Quan sát,Chờ cơ hội mới,,1600.0
+21000,L01,Quan sát,Chờ cơ hội mới,,1600.0
+21000,L02,Quan sát,Chờ cơ hội mới,,1600.0
+21000,L03,Quan sát,Chờ cơ hội mới,,1600.0
+21000,L04,Quan sát,Chờ cơ hội mới,,1600.0
+21000,L05,Quan sát,Chờ cơ hội mới,,1600.0
+21000,L06,Quan sát,Chờ cơ hội mới,,1600.0
+21000,L07,Quan sát,Chờ cơ hội mới,,1600.0
+21000,L08,Quan sát,Chờ cơ hội mới,,1600.0
+21000,L09,Quan sát,Chờ cơ hội mới,,1600.0
+21000,L10,Quan sát,Chờ cơ hội mới,,1600.0
+21000,L11,Quan sát,Chờ cơ hội mới,,1600.0
+21000,L12,Quan sát,Chờ cơ hội mới,,1600.0
+22000,L01,Quan sát,Chờ cơ hội mới,,1600.0
+22000,L02,Quan sát,Chờ cơ hội mới,,1600.0
+22000,L03,Quan sát,Chờ cơ hội mới,,1600.0
+22000,L04,Quan sát,Chờ cơ hội mới,,1600.0
+22000,L05,Quan sát,Chờ cơ hội mới,,1600.0
+22000,L06,Quan sát,Chờ cơ hội mới,,1600.0
+22000,L07,Quan sát,Chờ cơ hội mới,,1600.0
+22000,L08,Quan sát,Chờ cơ hội mới,,1600.0
+22000,L09,Quan sát,Chờ cơ hội mới,,1600.0
+22000,L10,Quan sát,Chờ cơ hội mới,,1600.0
+22000,L11,Quan sát,Chờ cơ hội mới,,1600.0
+22000,L12,Quan sát,Chờ cơ hội mới,,1600.0
+23000,L01,Quan sát,Chờ cơ hội mới,,1600.0
+23000,L02,Quan sát,Chờ cơ hội mới,,1600.0
+23000,L03,Quan sát,Chờ cơ hội mới,,1600.0
+23000,L04,Quan sát,Chờ cơ hội mới,,1600.0
+23000,L05,Quan sát,Chờ cơ hội mới,,1600.0
+23000,L06,Quan sát,Chờ cơ hội mới,,1600.0
+23000,L07,Quan sát,Chờ cơ hội mới,,1600.0
+23000,L08,Quan sát,Chờ cơ hội mới,,1600.0
+23000,L09,Quan sát,Chờ cơ hội mới,,1600.0
+23000,L10,Quan sát,Chờ cơ hội mới,,1600.0
+23000,L11,Quan sát,Chờ cơ hội mới,,1600.0
+23000,L12,Quan sát,Chờ cơ hội mới,,1600.0
+24000,L01,Quan sát,Chờ cơ hội mới,,1600.0
+24000,L02,Quan sát,Chờ cơ hội mới,,1600.0
+24000,L03,Quan sát,Chờ cơ hội mới,,1600.0
+24000,L04,Quan sát,Chờ cơ hội mới,,1600.0
+24000,L05,Quan sát,Chờ cơ hội mới,,1600.0
+24000,L06,Quan sát,Chờ cơ hội mới,,1600.0
+24000,L07,Quan sát,Chờ cơ hội mới,,1600.0
+24000,L08,Quan sát,Chờ cơ hội mới,,1600.0
+24000,L09,Quan sát,Chờ cơ hội mới,,1600.0
+24000,L10,Quan sát,Chờ cơ hội mới,,1600.0
+24000,L11,Quan sát,Chờ cơ hội mới,,1600.0
+24000,L12,Quan sát,Chờ cơ hội mới,,1600.0

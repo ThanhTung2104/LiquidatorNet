@@ -1,0 +1,100 @@
+﻿ms,tac_nhan,trang_thai,ly_do,co_hoi,gia
+0,Oracle,Cập nhật giá,1800.0 USDC/WETH,,1800.0
+0,Oracle,Mở cơ hội,Khoản vay dưới ngưỡng an toàn,C01,1800.0
+0,L01,Quan sát,Đọc trạng thái khoản vay và các bể vốn,C01,1800.0
+0,L01,Sẵn sàng,EV cao nhất: O,C01,1800.0
+0,L02,Quan sát,Đọc trạng thái khoản vay và các bể vốn,C01,1800.0
+0,L02,Sẵn sàng,EV cao nhất: Fl,C01,1800.0
+0,L03,Quan sát,Đọc trạng thái khoản vay và các bể vốn,C01,1800.0
+0,L03,Sẵn sàng,EV cao nhất: Fl,C01,1800.0
+91,L02,Chờ xác nhận,Gửi yêu cầu Fl,C01,1800.0
+94,L03,Chờ xác nhận,Gửi yêu cầu Fl,C01,1800.0
+109,L01,Chờ xác nhận,Gửi yêu cầu O,C01,1800.0
+135,L03,Đến hàng chờ,Yêu cầu Fl đến node mô phỏng,C01,1800.0
+144,L02,Đến hàng chờ,Yêu cầu Fl đến node mô phỏng,C01,1800.0
+263,L01,Đến hàng chờ,Yêu cầu O đến node mô phỏng,C01,1800.0
+2000,L03,Thành công,Thanh lý qua Fl,C01,1800.0
+2000,L02,Hoàn tác,Cơ hội đã đóng trước giao dịch này,C01,1800.0
+2000,L01,Hoàn tác,Cơ hội đã đóng trước giao dịch này,C01,1800.0
+2000,L01,Quan sát,Chờ cơ hội mới,,1800.0
+2000,L02,Quan sát,Chờ cơ hội mới,,1800.0
+2000,L03,Quan sát,Chờ cơ hội mới,,1800.0
+3000,L01,Quan sát,Chờ cơ hội mới,,1800.0
+3000,L02,Quan sát,Chờ cơ hội mới,,1800.0
+3000,L03,Quan sát,Chờ cơ hội mới,,1800.0
+4000,L01,Quan sát,Chờ cơ hội mới,,1800.0
+4000,L02,Quan sát,Chờ cơ hội mới,,1800.0
+4000,L03,Quan sát,Chờ cơ hội mới,,1800.0
+5000,L01,Quan sát,Chờ cơ hội mới,,1800.0
+5000,L02,Quan sát,Chờ cơ hội mới,,1800.0
+5000,L03,Quan sát,Chờ cơ hội mới,,1800.0
+6000,L01,Quan sát,Chờ cơ hội mới,,1800.0
+6000,L02,Quan sát,Chờ cơ hội mới,,1800.0
+6000,L03,Quan sát,Chờ cơ hội mới,,1800.0
+7000,L01,Quan sát,Chờ cơ hội mới,,1800.0
+7000,L02,Quan sát,Chờ cơ hội mới,,1800.0
+7000,L03,Quan sát,Chờ cơ hội mới,,1800.0
+8000,Oracle,Cập nhật giá,1700.0 USDC/WETH,,1700.0
+8000,L01,Quan sát,Chờ cơ hội mới,,1700.0
+8000,L02,Quan sát,Chờ cơ hội mới,,1700.0
+8000,L03,Quan sát,Chờ cơ hội mới,,1700.0
+9000,L01,Quan sát,Chờ cơ hội mới,,1700.0
+9000,L02,Quan sát,Chờ cơ hội mới,,1700.0
+9000,L03,Quan sát,Chờ cơ hội mới,,1700.0
+10000,L01,Quan sát,Chờ cơ hội mới,,1700.0
+10000,L02,Quan sát,Chờ cơ hội mới,,1700.0
+10000,L03,Quan sát,Chờ cơ hội mới,,1700.0
+11000,L01,Quan sát,Chờ cơ hội mới,,1700.0
+11000,L02,Quan sát,Chờ cơ hội mới,,1700.0
+11000,L03,Quan sát,Chờ cơ hội mới,,1700.0
+12000,L01,Quan sát,Chờ cơ hội mới,,1700.0
+12000,L02,Quan sát,Chờ cơ hội mới,,1700.0
+12000,L03,Quan sát,Chờ cơ hội mới,,1700.0
+13000,L01,Quan sát,Chờ cơ hội mới,,1700.0
+13000,L02,Quan sát,Chờ cơ hội mới,,1700.0
+13000,L03,Quan sát,Chờ cơ hội mới,,1700.0
+14000,L01,Quan sát,Chờ cơ hội mới,,1700.0
+14000,L02,Quan sát,Chờ cơ hội mới,,1700.0
+14000,L03,Quan sát,Chờ cơ hội mới,,1700.0
+15000,L01,Quan sát,Chờ cơ hội mới,,1700.0
+15000,L02,Quan sát,Chờ cơ hội mới,,1700.0
+15000,L03,Quan sát,Chờ cơ hội mới,,1700.0
+16000,Oracle,Cập nhật giá,1600.0 USDC/WETH,,1600.0
+16000,Oracle,Mở cơ hội,Khoản vay dưới ngưỡng an toàn,C02,1600.0
+16000,L01,Quan sát,Đọc trạng thái khoản vay và các bể vốn,C02,1600.0
+16000,L01,Sẵn sàng,EV cao nhất: Fl,C02,1600.0
+16000,L02,Quan sát,Đọc trạng thái khoản vay và các bể vốn,C02,1600.0
+16000,L02,Huy động vốn,EV cao nhất: Dp,C02,1600.0
+16000,L03,Quan sát,Đọc trạng thái khoản vay và các bể vốn,C02,1600.0
+16000,L03,Sẵn sàng,EV cao nhất: Fl,C02,1600.0
+16091,L02,Huy động vốn,Gửi yêu cầu Dp,C02,1600.0
+16094,L03,Chờ xác nhận,Gửi yêu cầu Fl,C02,1600.0
+16109,L01,Chờ xác nhận,Gửi yêu cầu Fl,C02,1600.0
+16147,L02,Đến hàng chờ,Yêu cầu Dp đến node mô phỏng,C02,1600.0
+16259,L03,Đến hàng chờ,Yêu cầu Fl đến node mô phỏng,C02,1600.0
+16269,L01,Đến hàng chờ,Yêu cầu Fl đến node mô phỏng,C02,1600.0
+18000,L02,Sẵn sàng,Đã nhận vốn; kiểm tra lại cơ hội,C02,1600.0
+18000,L03,Thành công,Thanh lý qua Fl,C02,1600.0
+18000,L01,Hoàn tác,Cơ hội đã đóng trước giao dịch này,C02,1600.0
+18000,L01,Quan sát,Chờ cơ hội mới,,1600.0
+18000,L03,Quan sát,Chờ cơ hội mới,,1600.0
+18100,L02,Chờ xác nhận,Gửi yêu cầu Dp,C02,1600.0
+18275,L02,Đến hàng chờ,Yêu cầu Dp đến node mô phỏng,C02,1600.0
+19000,L01,Quan sát,Chờ cơ hội mới,,1600.0
+19000,L03,Quan sát,Chờ cơ hội mới,,1600.0
+20000,L02,Hoàn tác,Cơ hội đã đóng trước giao dịch này,C02,1600.0
+20000,L01,Quan sát,Chờ cơ hội mới,,1600.0
+20000,L02,Quan sát,Chờ cơ hội mới,,1600.0
+20000,L03,Quan sát,Chờ cơ hội mới,,1600.0
+21000,L01,Quan sát,Chờ cơ hội mới,,1600.0
+21000,L02,Quan sát,Chờ cơ hội mới,,1600.0
+21000,L03,Quan sát,Chờ cơ hội mới,,1600.0
+22000,L01,Quan sát,Chờ cơ hội mới,,1600.0
+22000,L02,Quan sát,Chờ cơ hội mới,,1600.0
+22000,L03,Quan sát,Chờ cơ hội mới,,1600.0
+23000,L01,Quan sát,Chờ cơ hội mới,,1600.0
+23000,L02,Quan sát,Chờ cơ hội mới,,1600.0
+23000,L03,Quan sát,Chờ cơ hội mới,,1600.0
+24000,L01,Quan sát,Chờ cơ hội mới,,1600.0
+24000,L02,Quan sát,Chờ cơ hội mới,,1600.0
+24000,L03,Quan sát,Chờ cơ hội mới,,1600.0
