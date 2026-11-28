@@ -66,6 +66,7 @@ class Experiment(Market):
         eligible_count = sum(eligible_mask)
         subsidy = min(10, self.cap / eligible_count) if self.policy == 'M2' and eligible_count else 0
         for i, (agent, yes) in enumerate(zip(self.agents, registered)):
+            agent.credit = yes
             if not yes:
                 continue
             amount = subsidy if eligible_mask[i] and self.policy == 'M2' else 0
@@ -84,6 +85,8 @@ class Experiment(Market):
         old_wallet = agent.wallet
         super().receipt(i, opp, src, q, funding)
         won = won and self.debt < previous_debt
+        gas_cost = self.gas * (1.5 if src == 'Fl' and not funding else 1)
+        self.entry(i, 'Gas', -gas_cost)
         if won:
             self.entry(i, 'Chênh lệch swap sau phí flash nếu có', agent.wallet - old_wallet)
         if agent.borrowed > previous_borrowed:
@@ -91,8 +94,6 @@ class Experiment(Market):
             self.loans.append(dict(agent=i, ms=self.ms, principal=amount, source=src))
             self.entry(i, 'Giải ngân ' + src, amount)
         if won:
-            cost = self.gas * (1.5 if src == 'Fl' else 1)
-            self.entry(i, 'Gas', -cost)
             if reward:
                 agent.wallet += reward
                 self.spent += reward
@@ -118,19 +119,20 @@ class Experiment(Market):
             rate = .08 if source == 'Cr' else .0325
             interest = original * rate * (24000 - loan['ms']) / 1000 / 31536000
 
+            interest_paid = min(max(0, agent.wallet), interest)
+            agent.wallet -= interest_paid
+            loan['interest_due'] = interest - interest_paid
+
             principal_paid = min(max(0, agent.wallet), original)
             agent.wallet -= principal_paid
             loan['principal'] -= principal_paid
             agent.borrowed -= principal_paid
             debt_field = 'borrowed_cr' if source == 'Cr' else 'borrowed_cb'
             setattr(agent, debt_field, getattr(agent, debt_field) - principal_paid)
-            self.pools[source] += principal_paid
+            self.pools[source] += principal_paid + interest_paid
             if principal_paid:
                 self.entry(i, 'Hoàn gốc ' + source, -principal_paid)
 
-            interest_paid = min(max(0, agent.wallet), interest)
-            agent.wallet -= interest_paid
-            loan['interest_due'] = interest - interest_paid
             if interest_paid:
                 self.entry(i, 'Lãi ' + source, -interest_paid)
             if loan['principal'] > 1e-9 or loan['interest_due'] > 1e-9:
@@ -154,10 +156,10 @@ class Experiment(Market):
             gas = sum(entry['amount'] for entry in self.entries
                       if entry['agent'] == agent.name and entry['kind'] == 'Gas')
             gains.append(agent.wallet + agent.deposit - self.initial[i]
-                         - remaining_debt - gas)
+                         - remaining_debt + gas)
         self._result = dict(
             n=len(self.agents), policy=self.policy, cap=self.cap, spent=self.spent,
-            processed=15000 - self.debt, unsafe=self.unsafe_ms / 1000,
+            processed=self.initial_debt - self.debt, unsafe=self.unsafe_ms / 1000,
             gains=gains, ledger=self.entries, events=self.events,
             pools=self.pools.copy(),
             debt_by_agent=[dict(agent=a.name, Cb=a.borrowed_cb, Cr=a.borrowed_cr)

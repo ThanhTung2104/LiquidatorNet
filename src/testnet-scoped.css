@@ -10,3 +10,7 @@
 .testnet-panel a{color:#1457bb}
 .testnet-scope{max-width:1000px;margin:0 auto 16px;padding:14px 18px;background:#fff7e6;border:1px solid #e0b34d;border-radius:12px;font-size:14px;line-height:1.55}
 .testnet-scope strong{display:block;margin-bottom:4px}
+.testnet-scope p{margin:8px 0}
+.testnet-deployment-nav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.testnet-deployment-nav a{display:inline-block;padding:7px 12px;border:1px solid #1457bb;border-radius:7px;color:#1457bb;text-decoration:none}
+.testnet-deployment-nav a[aria-current="page"]{background:#1457bb;color:white}

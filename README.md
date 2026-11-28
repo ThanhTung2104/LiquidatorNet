@@ -14,11 +14,11 @@ Khảo sát dùng ba điều kiện chuẩn: (gas, Fl) = (2, 30.000), (160, 30.0
 
 ## Quyết toán, giới hạn và phạm vi
 
-Live và khảo sát dùng chung quyết toán ở giây 24. Cb tính lãi đơn 3,25%/năm, Cr 8%/năm; thời gian tính từ timestamp vay tới timestamp trả. Cb/Cr theo dõi riêng, chỉ vay phần thiếu, không vượt hạn mức còn lại. Tiền trả gốc được hoàn về thanh khoản bể; nếu ví thiếu thì giữ phần nợ chưa trả và ghi `Pending cuối kỳ`. Kết quả `gain` không tính gas, không ghi nhận tiền vay/rút tiền là thu nhập, và trừ nghĩa vụ vay còn lại. Chỉ số này chưa tính lãi tiền gửi, chi phí cơ hội hoặc mọi chi phí kinh tế khác, nên không phải lợi nhuận kinh tế đầy đủ.
+Live và khảo sát dùng chung quyết toán ở giây 24. Cb tính lãi đơn 3,25%/năm, Cr 8%/năm; thời gian tính từ timestamp vay tới timestamp trả. Cb/Cr theo dõi riêng, chỉ vay phần thiếu để tổng tiền sẵn có đạt q, không vượt hạn mức còn lại. Trả nợ ưu tiên lãi trước gốc như hợp đồng Cb; toàn bộ tiền trả (cả lãi và gốc) được hoàn vào thanh khoản bể, nhưng dư nợ gốc chỉ giảm theo phần gốc thực trả. Nếu ví thiếu thì giữ phần nợ chưa trả và ghi `Pending cuối kỳ`. `gain` trừ gas đã phát sinh (kể cả giao dịch mô phỏng bị hoàn tác), không ghi nhận tiền vay/rút tiền là thu nhập và trừ nghĩa vụ vay còn lại. Chỉ số này chưa tính lãi tiền gửi, chi phí cơ hội hoặc mọi chi phí kinh tế khác, nên không phải lợi nhuận kinh tế đầy đủ.
 
 EV tại thời điểm quan sát chỉ tính lãi dự kiến trên thời gian còn lại tới giây 24; quyết toán dùng timestamp vay/trả thực trong mô phỏng.
 
-Tab Testnet Sepolia là luồng riêng: trạng thái mô phỏng không thay thế trạng thái ví/chain; giao dịch chỉ thành công khi receipt có status=1. Hash, block và gas lấy từ receipt thật. Phạm vi hợp đồng testnet không triển khai đủ 5 nguồn, M0/M1/M2 hoặc ABM 30 tác nhân. Không gửi giao dịch khi chưa xác nhận mạng/ví và chi phí test ETH.
+Testnet Sepolia là trang riêng, ngang cấp với Mô phỏng Python; trong trang Testnet có lựa chọn deployment Cb hoặc O. Hai deployment dùng cấu hình hợp đồng riêng, không dùng chung trạng thái ví/chain hay cơ hội C01. Giao dịch chỉ thành công khi receipt có status=1; hash, block và gas lấy từ receipt thật. Phạm vi hợp đồng testnet không triển khai đủ 5 nguồn, M0/M1/M2 hoặc ABM 30 tác nhân. Không gửi giao dịch khi chưa xác nhận mạng/ví và chi phí test ETH.
 
 ## Kiểm tra và tái lập
 

@@ -50,6 +50,16 @@ class HienTrang(unittest.TestCase):
         m.register([True] + [False] * 29, eligible=[True] * 30)
         self.assertEqual(m.spent, 3)
 
+    def test_dang_ky_cr_cap_quyen_vay_dung_nguoi(self):
+        market = Experiment('M2', 1, 2, 30000, n=3)
+        market.register([True, False, True], eligible=[True, True, True])
+        self.assertEqual([agent.credit for agent in market.agents],
+                         [True, False, True])
+
+        rejected = Experiment('M2', 1, 2, 30000, n=3)
+        with self.assertRaises(ValueError):
+            rejected.register([True, False, False], eligible=[False, True, True])
+
     def test_dp_khoi_tao_bang_tong_tien_gui(self):
         self.assertEqual(sum(a.deposit for a in create_agents(30)), 110000)
         self.assertEqual(Market(n=3).pools['Dp'], 11000)
@@ -76,13 +86,13 @@ class HienTrang(unittest.TestCase):
         m._settle_once()
         self.assertAlmostEqual(agent.wallet, 100 - interest)
         self.assertEqual(agent.borrowed_cb, 0)
-        self.assertEqual(m.pools['Cb'], 30000)
+        self.assertAlmostEqual(m.pools['Cb'], 30000 + interest)
         self.assertAlmostEqual(next(e['amount'] for e in m.entries if e['kind'] == 'Lãi Cb'),
                                -interest)
         entries = len(m.entries)
         m._settle_once()
         self.assertEqual(len(m.entries), entries)
-        self.assertEqual(m.pools['Cb'], 30000)
+        self.assertAlmostEqual(m.pools['Cb'], 30000 + interest)
 
         partial = Experiment('M0', 1, 2, 30000, n=1)
         partial.queue = []
@@ -93,9 +103,63 @@ class HienTrang(unittest.TestCase):
         partial.pools['Cb'] -= 100
         partial.loans = [dict(agent=0, ms=0, principal=100, source='Cb')]
         partial._settle_once()
-        self.assertEqual(borrower.borrowed_cb, 80)
-        self.assertEqual(partial.pools['Cb'], 29920)
+        expected_interest = 100 * .0325 * 24 / 31536000
+        self.assertAlmostEqual(borrower.borrowed_cb, 80 + expected_interest)
+        self.assertAlmostEqual(partial.pools['Cb'], 29920)
         self.assertGreater(partial._result['pending'][0]['principal'], 0)
+        self.assertEqual(partial._result['pending'][0]['interest'], 0)
+
+    def test_gain_tru_gas_va_processed_dung_du_no_ban_dau(self):
+        market = Experiment('M0', 1, 2, 30000, n=1, debt=10000)
+        market.queue = []
+        market.ms = 24000
+        market.open = 'C01'
+        market.q = 5000
+        initial_wallet = market.agents[0].wallet
+        market.receipt(0, 'C01', 'O', 5000, False)
+        market._settle_once()
+
+        agent = market.agents[0]
+        wallet_change = agent.wallet - initial_wallet
+        self.assertAlmostEqual(market._result['gains'][0], wallet_change - 2)
+        self.assertEqual(market._result['processed'], 5000)
+
+    def test_lai_cr_dung_muc_8_phan_tram(self):
+        market = Experiment('M0', 1, 2, 30000, n=1)
+        market.queue = []
+        market.ms = 24000
+        borrower = market.agents[0]
+        borrower.wallet = 200
+        borrower.borrowed = borrower.borrowed_cr = 100
+        market.pools['Cr'] -= 100
+        market.loans = [dict(agent=0, ms=0, principal=100, source='Cr')]
+        interest = 100 * .08 * 24 / 31536000
+
+        market._settle_once()
+
+        self.assertAlmostEqual(borrower.wallet, 100 - interest)
+        self.assertEqual(borrower.borrowed_cr, 0)
+        self.assertAlmostEqual(market.pools['Cr'], 30000 + interest)
+        self.assertAlmostEqual(
+            next(entry['amount'] for entry in market.entries if entry['kind'] == 'Lãi Cr'),
+            -interest)
+
+    def test_vay_chi_phan_thieu_va_giao_dich_loi_van_mat_gas(self):
+        market = Experiment('M0', 1, 2, 30000, n=2)
+        market.queue = []
+        market.ms = 1000
+        borrower = market.agents[1]
+        initial_wallet = borrower.wallet
+        market.receipt(1, 'C01', 'Cb', 7500, True)
+        self.assertEqual(borrower.borrowed_cb, 7500 - initial_wallet)
+        self.assertEqual(borrower.wallet, 7500)
+        self.assertEqual(market.pools['Cb'], 30000 - (7500 - initial_wallet))
+
+        before = len(market.entries)
+        market.receipt(0, 'C02', 'O', 7500, False)
+        self.assertEqual(market.spent, 0)
+        self.assertEqual(market.entries[before]['kind'], 'Gas')
+        self.assertEqual(market.entries[before]['amount'], -2)
 
     def test_live_va_khao_sat_dung_chung_quyet_toan(self):
         live = Experiment('M0', 1, 2, 30000, n=3)
@@ -117,7 +181,8 @@ class HienTrang(unittest.TestCase):
         market.receipt(0, 'C02', 'O', 7500, False)
 
         self.assertEqual(market.debt, debt_before)
-        self.assertEqual(len(market.entries), entries_before)
+        self.assertEqual(len(market.entries), entries_before + 1)
+        self.assertEqual(market.entries[-1]['kind'], 'Gas')
         self.assertEqual(market.spent, 0)
 
     def test_xac_suat_cap_nhat_doc_lap_theo_nguon(self):

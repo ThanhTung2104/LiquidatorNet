@@ -17,6 +17,7 @@ class Market:
         self.gas = gas
         self.price = 2000
         self.collateral, self.debt = collateral, debt
+        self.initial_debt = debt
         self.x, self.y = (100., 200000.) if shallow else (1000., 2000000.)
         phases = [750,450,150] if reverse else [150,450,750]
         self.agents = create_agents(n, phases)
