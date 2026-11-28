@@ -22,3 +22,6 @@ Giữ abm.py/live.py/experiment.py đã sửa của Trang và cấu hình chuẩ
 20 kiểm thử Python đạt; Vite build thành công. Đã chạy mới đủ 180 lượt và tạo bảng tổng hợp. Kiểm tra khóa duy nhất, hai cờ False, N_A=30, chi không vượt trần và hash nguồn khớp.
 
 Kết quả ở ket_qua_khao_sat/. Đây là bộ chạy xác minh sau ghép, working_tree_dirty=True vì chưa commit; chưa gọi là bản nộp cuối. Sau khi chốt/commit nguồn cần chạy lại để gắn đúng commit cuối. Chưa kiểm tra giao diện bằng thao tác trình duyệt; backend đang mở trước đó cần khởi động lại để nhận code mới.
+
+## Cập nhật sau khi chốt nguồn
+Đã commit nguồn tại c4db6cc và chạy lại đủ 180 lượt. Bộ kết quả hiện tại gắn commit c4db6cc92653a7f550d492f531651b61d90fd586, working_tree_dirty=False; mã nguồn khớp source_digest và không trùng tổ hợp điều kiện/seed/cơ chế. Thông tin bộ chạy thử phía trên là lịch sử trước khi chốt. Kết quả được lưu bằng commit riêng sau commit nguồn; đây là cách giữ khả năng truy vết, không phải sai lệch phiên bản. Chưa push lên GitHub hoặc gộp main.

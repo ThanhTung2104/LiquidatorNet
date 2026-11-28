@@ -1,0 +1,126 @@
+{
+  "source": {
+    "commit": "c4db6cc92653a7f550d492f531651b61d90fd586",
+    "working_tree_dirty": false,
+    "source_digest": "64542651e1ee25d1adb02596df4a629f8a4069a1f3212d71c2254c05448e4686",
+    "source_hashes": {
+      "backend/abm.py": "abd2c4d47ae13fa1d0856a01df9c1c40021b6d880576dc216c31fdf27a474e32",
+      "backend/api.py": "5db26baaf1904b1b7a044b5543115465b23fea99084792d44be795f395e0b487",
+      "backend/bridge_local.py": "d3ff940fda48ceb35d7942f085396f76498636ac0ab2107198f0c77a42d1648a",
+      "backend/chay_khao_sat_180.py": "9beb8b6d96c1af90a5a7e815b06150cbc834f6b3489efc89ce33967df621a179",
+      "backend/doi_chieu_dac_ta_code.py": "5ba6d2b8d9d8ed32dde9e5f3b3ff4f03d74815241060c0600c32c5d9f551df05",
+      "backend/doi_chieu_sepolia.py": "272b8f686d7a6528ee6354c4984389eb911b9eac12c9d11b488a621814427bc3",
+      "backend/experiment.py": "2c181ace9c35bbda1831520dcc6ed55bfc1531c2f617e7cb8e5370246ac11c4c",
+      "backend/kiem_tra_hien_trang.py": "b0d3eb80cfd0a415930ee732ed93df1929be0e7f42f5209f7a35d6c4508628d4",
+      "backend/kiem_tra_s0.py": "5ed7291f2991aa0a56d1e707269a024232ce102b8c28d589871a7037ff0e47a8",
+      "backend/live.py": "b32514aff77d560e724107aac68c2fb8bcaa75899f07001e212806f525a32bc1",
+      "backend/phan_tich_khao_sat.py": "450cf4bd4a8aea8f1fd41f1e5425443b68223050bab5527515058eb3555b342b",
+      "backend/survey.py": "07e358cac8cd963cecf6e5981be0fe453d56727f720d8e1ea54ea36b54faacda",
+      "backend/survey_metadata.py": "cc7c8897ece8262259c1afd68c368e833a69735153e9f18a7445e1e2763a4f8e",
+      "backend/test_agent_count.py": "0e0c4501df8c3fbb6849cfb283170509e93ddd9a4ecdc4223bf2a4a78c801d04",
+      "backend/xuat_log_c01.py": "5f6db3ad14d4b4c84f152c6cbc86cd555e4050a191708ca6179cfe49571cb048"
+    },
+    "model_config": "baseline-2026-11-29",
+    "enable_prob_learning": false,
+    "enable_reaction_noise": false,
+    "reaction_ms": 100,
+    "period_seconds": 24,
+    "borrow_missing_only": true,
+    "price_schedule": "0:1800;8:1700;16:1600",
+    "cb_rate_annual": 0.0325,
+    "cr_rate_annual": 0.08,
+    "budget_b_m0_usdc": 0,
+    "budget_b_m1_m2_usdc": 90
+  },
+  "generated_at_utc": "2026-11-28T18:11:03.074016+00:00",
+  "commit": "c4db6cc92653a7f550d492f531651b61d90fd586",
+  "total_rows": 180,
+  "per_condition_files": {
+    "co_so": "khao_sat_co_so_60_luot.csv",
+    "gas_cao": "khao_sat_gas_cao_60_luot.csv",
+    "flash_han_che": "khao_sat_flash_han_che_60_luot.csv"
+  },
+  "columns": [
+    "commit",
+    "condition",
+    "gas_usdc",
+    "fl_usdc",
+    "scarce",
+    "budget_b_m0_usdc",
+    "budget_b_m1_m2_usdc",
+    "enable_prob_learning",
+    "enable_reaction_noise",
+    "working_tree_dirty",
+    "source_digest",
+    "model_config",
+    "reaction_ms",
+    "period_seconds",
+    "borrow_missing_only",
+    "price_schedule",
+    "cb_rate_annual",
+    "cr_rate_annual",
+    "n",
+    "seed",
+    "gas",
+    "flash",
+    "budget_b",
+    "eligible_count",
+    "policy",
+    "cap",
+    "spent",
+    "processed",
+    "unsafe",
+    "registered",
+    "used",
+    "gain",
+    "reverts"
+  ],
+  "config": {
+    "n_agents": 30,
+    "first_seed": 1,
+    "seed_count": 20,
+    "period_seconds": 24,
+    "price_times_sec": [
+      0,
+      8,
+      16
+    ],
+    "prices_usdc_per_weth": [
+      1800.0,
+      1700.0,
+      1600.0
+    ],
+    "mechanisms": [
+      "M0",
+      "M1",
+      "M2"
+    ],
+    "budget_b_m0_usdc": 0.0,
+    "budget_b_m1_m2_usdc": 90.0,
+    "cb_rate_annual": 0.0325,
+    "cr_rate_annual": 0.08,
+    "borrow_missing_only": true,
+    "enable_prob_learning": false,
+    "enable_reaction_noise": false,
+    "conditions": [
+      {
+        "name": "co_so",
+        "gas_usdc": 2,
+        "fl_usdc": 30000,
+        "scarce": false
+      },
+      {
+        "name": "gas_cao",
+        "gas_usdc": 160,
+        "fl_usdc": 30000,
+        "scarce": false
+      },
+      {
+        "name": "flash_han_che",
+        "gas_usdc": 2,
+        "fl_usdc": 5000,
+        "scarce": true
+      }
+    ]
+  }
+}
