@@ -187,6 +187,7 @@ class HienTrang(unittest.TestCase):
 
     def test_xac_suat_cap_nhat_doc_lap_theo_nguon(self):
         a = create_agents(3)[1]
+        a.enable_prob_learning = True
         prior = a.success_probability('O', .5)
         a.record_attempt('O', True)
         learned = a.success_probability('O', .5)
@@ -202,6 +203,17 @@ class HienTrang(unittest.TestCase):
         self.assertEqual([x['probability'] for x in r1],
                          [x['probability'] for x in r2])
 
+
+    def test_bo_chuan_giu_xac_suat_va_thoi_gian_phan_ung(self):
+        a = create_agents(3)[1]
+        for success in (True, True, False):
+            a.record_attempt('O', success)
+        self.assertEqual(a.success_probability('O', .5), .5)
+        self.assertEqual(a.experience, {})
+        for seed in (1, 2, 20):
+            m = Experiment('M0', seed, 2, 30000, n=30)
+            self.assertEqual(m.reaction, [1.0] * 30)
+            self.assertTrue(all(not a.enable_prob_learning for a in m.agents))
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
