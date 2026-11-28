@@ -1,0 +1,87 @@
+No contracts to compile
+
+Running Solidity tests
+
+  contracts/mocks/MockTokens.t.sol:MockWETHTest
+    ✔ test_SeedAndTransfer()
+    ✔ test_OnlyDeployerCanMint()
+    ✔ test_Decimals()
+    ✔ test_CannotTransferMoreThanBalance()
+    ✔ test_CannotSpendWithoutApproval()
+    ✔ test_CannotMintToZero()
+    ✔ test_ApproveAndTransferFrom()
+
+  contracts/mocks/MockTokens.t.sol:MockUSDCTest
+    ✔ test_SeedAndTransfer()
+    ✔ test_OnlyDeployerCanMint()
+    ✔ test_Decimals()
+    ✔ test_CannotTransferMoreThanBalance()
+    ✔ test_CannotSpendWithoutApproval()
+    ✔ test_CannotMintToZero()
+    ✔ test_ApproveAndTransferFrom()
+
+  contracts/CollateralFundingPool.t.sol:CollateralFundingPoolTest
+    ✔ test_SecondBorrowAccruesOldPrincipalFirst()
+    ✔ test_S0BorrowBalancesAndLimit()
+    ✔ test_RepaymentWithoutApprovalRollsBack()
+    ✔ test_RejectZeroAmounts()
+    ✔ test_RejectWrongTokenDecimals()
+    ✔ test_PriceDropRestrictsNewBorrowButAllowsRepayment()
+    ✔ test_PartialRepaymentPaysInterestFirst()
+    ✔ test_OracleOnlyOwnerAndPositivePrice()
+    ✔ test_InterestOnlyPaymentKeepsPrincipal()
+    ✔ test_InterestAfterOneDay()
+    ✔ test_InterestAfter24Seconds()
+    ✔ test_InsufficientPoolLiquidity()
+    ✔ test_FullRepaymentAndWithdrawalAfterYear()
+    ✔ test_FrequentAccrualKeepsFractionalInterest()
+    ✔ test_FractionalInterestSurvivesPartialPayment()
+    ✔ test_FailedRepaymentPreservesDebtAndBalances()
+    ✔ test_FailedExternalActionDoesNotCancelLoan()
+    ✔ test_DepositRequiresApprovalAndRollsBack()
+    ✔ test_DepositEventAndIsolatedAccounts()
+    ✔ test_CannotWithdrawWithDebt()
+    ✔ test_CannotRepayWithoutDebtOrWithdrawTooMuch()
+    ✔ test_CannotBorrowWithoutCollateral()
+    ✔ test_CannotBorrowBeyondRemainingLimit()
+    ✔ test_BorrowAgainAfterSettlementStartsFresh()
+    ✔ test_AccruedInterestConsumesLimit()
+    ✔ testFuzz_InterestAndFullRepayment(uint32) (runs: 256)
+
+  contracts/LiquidationExecutor.t.sol:LiquidationExecutorTest
+    ✔ test_UnknownIdsRevert()
+    ✔ test_SwapFailureRollsBackButKeepsCbDebt()
+    ✔ test_SeedCannotBeOverwritten()
+    ✔ test_S0ReferenceAmountsAndHealthFactors()
+    ✔ test_OwnFundsPathDoesNotCreateCbDebt()
+    ✔ test_OnlyOwnerCanSeedCancelOrForceFailure()
+    ✔ test_OnlyOneWinnerAndLateBorrowerStillOwesCb()
+    ✔ test_MissingApprovalRevertsWholeLiquidation()
+    ✔ test_MinOutputProtectsAgainstSlippage()
+    ✔ test_InsufficientFundsRevertsWholeLiquidation()
+    ✔ test_HealthyPositionCannotOpenOpportunity()
+    ✔ test_ExpiredTransactionReverts()
+    ✔ test_CollateralCapsQAtLowPrice()
+    ✔ test_ChangedPriceRequiresNewOpportunity()
+    ✔ test_CbLiquidationThenRepayAndWithdraw()
+    ✔ test_CannotOpenDuplicateOrReuseClosedId()
+    ✔ testFuzz_SwapReserveAccounting(uint96) (runs: 256)
+
+  contracts/Counter.t.sol:CounterTest
+    ✔ test_InitialValue()
+    ✔ test_IncByZero()
+    ✔ testFuzz_Inc(uint8) (runs: 256)
+
+Running Mocha tests
+
+
+  Counter
+    ✔ Should emit the Increment event when calling the inc() function
+    ✔ The sum of the Increment events should match the current value
+
+
+  2 passing (59ms)
+
+
+62 passing (60 solidity, 2 mocha)
+
