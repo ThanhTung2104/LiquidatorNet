@@ -10,7 +10,7 @@ Trong tab Mô phỏng, chọn 1–30 người rồi bấm Chạy thị trường
 
 Tab So sánh cơ chế chạy ba chính sách với cùng hồ sơ, seed và trần ngân sách tối đa 90 USDC/kỳ cho M1/M2. M0 không có quỹ hỗ trợ. M1 chi thưởng sau thành công bằng `min(0,005 × q, ngân sách còn lại)`. M2 công bố trước đăng ký `h=min(0,5 × 20, 90/N_A)`, trong đó `N_A` là số tác nhân đủ sức vay Cr theo hạn mức và thanh khoản trước khi biết ai đăng ký. Chỉ người đăng ký nhận suất; phần không dùng không được chia lại. Nếu `N_A=0`, mức hỗ trợ và chi bằng 0. Với n=30 và tất cả đủ điều kiện, h=3 USDC/người.
 
-Khảo sát dùng ba điều kiện chuẩn: (gas, Fl) = (2, 30.000), (160, 30.000), (2, 5.000) USDC. Đường giá chuẩn trong kỳ là 1.800/1.700/1.600 USDC tại giây 0/8/16. Độ trễ phản ứng có seed riêng cho từng tác nhân và dao động ±10%; độ trễ node cũng được giả lập. Xác suất thành công bắt đầu từ prior theo nguồn vốn và được cập nhật từ kết quả các lần thử mô phỏng.
+Khảo sát dùng ba điều kiện chuẩn: (gas, Fl) = (2, 30.000), (160, 30.000), (2, 5.000) USDC. Đường giá chuẩn trong kỳ là 1.800/1.700/1.600 USDC tại giây 0/8/16. Độ trễ phản ứng có seed riêng cho từng tác nhân và dao động ±10%; độ trễ node cũng được giả lập. Bộ số liệu chính trong `ket_qua_khao_sat/` dùng cấu hình `baseline-2026-11-29`, tắt cập nhật xác suất học (`enable_prob_learning=false`). Bản Châu Anh với thiết lập khác được lưu riêng ở `ket_qua_khao_sat/ban_chau_anh_28_11/` để đối chiếu, không trộn vào kết luận của bộ chính.
 
 ## Quyết toán, giới hạn và phạm vi
 
@@ -18,15 +18,16 @@ Live và khảo sát dùng chung quyết toán ở giây 24. Cb tính lãi đơn
 
 EV tại thời điểm quan sát chỉ tính lãi dự kiến trên thời gian còn lại tới giây 24; quyết toán dùng timestamp vay/trả thực trong mô phỏng.
 
-Testnet Sepolia là trang riêng, ngang cấp với Mô phỏng Python; trong trang Testnet có lựa chọn deployment Cb hoặc O. Hai deployment dùng cấu hình hợp đồng riêng, không dùng chung trạng thái ví/chain hay cơ hội C01. Giao dịch chỉ thành công khi receipt có status=1; hash, block và gas lấy từ receipt thật. Phạm vi hợp đồng testnet không triển khai đủ 5 nguồn, M0/M1/M2 hoặc ABM 30 tác nhân. Không gửi giao dịch khi chưa xác nhận mạng/ví và chi phí test ETH.
+Testnet Sepolia là trang riêng, ngang cấp với Mô phỏng mô hình. Menu trên cùng có hai trang vốn O và vốn Cb. Hai deployment dùng cấu hình hợp đồng riêng, không dùng chung trạng thái ví hoặc cơ hội C01. Giao dịch chỉ thành công khi receipt có status=1; hash, block và gas lấy từ receipt thật. Lịch sử và tiến trình giao dịch trên web chỉ theo dõi phiên đang mở; tải lại trang sẽ không khôi phục danh sách giao dịch cũ. Phạm vi hợp đồng testnet không triển khai đủ 5 nguồn, M0/M1/M2 hoặc ABM 30 tác nhân. Không gửi giao dịch khi chưa xác nhận mạng/ví và chi phí test ETH.
 
 ## Kiểm tra và tái lập
 
 Từ thư mục repo, chạy:
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest backend.kiem_tra_hien_trang backend.test_agent_count
+python -m unittest backend.kiem_tra_hien_trang backend.test_agent_count
 npm.cmd run build
+npm.cmd run build -- --config vite.testnet.config.js
 ```
 
 Xuất log theo seed, cơ chế và n:

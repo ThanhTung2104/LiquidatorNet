@@ -1,0 +1,84 @@
+{
+  "generated_at_utc": "2026-11-28T11:14:05.693788+00:00",
+  "commit": "c1a82a3e2cb331cb04bd20a9a81f89461f5c4914",
+  "total_rows": 180,
+  "per_condition_files": {
+    "co_so": "khao_sat_co_so_60_luot.csv",
+    "gas_cao": "khao_sat_gas_cao_60_luot.csv",
+    "flash_han_che": "khao_sat_flash_han_che_60_luot.csv"
+  },
+  "columns": [
+    "commit",
+    "condition",
+    "gas_usdc",
+    "fl_usdc",
+    "scarce",
+    "budget_b_m0_usdc",
+    "budget_b_m1_m2_usdc",
+    "enable_prob_learning",
+    "enable_reaction_noise",
+    "n",
+    "seed",
+    "gas",
+    "flash",
+    "policy",
+    "budget_b",
+    "cap",
+    "eligible_count",
+    "registered",
+    "used",
+    "spent",
+    "processed",
+    "unsafe",
+    "gain",
+    "reverts"
+  ],
+  "config": {
+    "n_agents": 30,
+    "first_seed": 1,
+    "seed_count": 20,
+    "period_seconds": 24,
+    "price_times_sec": [
+      0,
+      8,
+      16
+    ],
+    "prices_usdc_per_weth": [
+      1800.0,
+      1700.0,
+      1600.0
+    ],
+    "mechanisms": [
+      "M0",
+      "M1",
+      "M2"
+    ],
+    "budget_b_m0_usdc": 0.0,
+    "budget_b_m1_m2_usdc": 90.0,
+    "cb_rate_annual": 0.0325,
+    "cr_rate_annual": 0.08,
+    "borrow_missing_only": true,
+    "enable_prob_learning": true,
+    "enable_reaction_noise": false,
+    "conditions": [
+      {
+        "name": "co_so",
+        "gas_usdc": 2,
+        "fl_usdc": 30000,
+        "scarce": false
+      },
+      {
+        "name": "gas_cao",
+        "gas_usdc": 160,
+        "fl_usdc": 30000,
+        "scarce": false
+      },
+      {
+        "name": "flash_han_che",
+        "gas_usdc": 2,
+        "fl_usdc": 5000,
+        "scarce": true
+      }
+    ]
+  }
+}
