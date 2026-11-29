@@ -1,4 +1,4 @@
-# TestnetPanel — bàn giao cho Trang
+# Hướng dẫn trang Testnet Sepolia
 
 Trang riêng dùng bộ hợp đồng Sepolia triển khai ngày 26/11/2026. Cấu hình và ABI công khai tại src/testnet/. Không chứa khóa riêng.
 
