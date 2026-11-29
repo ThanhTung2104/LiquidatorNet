@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 
 const CONDITIONS = [
   { key: "co_so", label: "Cơ sở (gas = 2 USDC, Fl = 30.000 USDC)", gas: 2, flash: 30000, scarce: false },
@@ -7,16 +7,16 @@ const CONDITIONS = [
 ];
 
 const METRICS = [
-  { key: "budget_b", label: "Ngân sách B (M1/M2: 90; M0: 0)", unit: "USDC", decimals: 2 },
-  { key: "cap", label: "Trần hỗ trợ (cap)", unit: "USDC", decimals: 4 },
-  { key: "eligible_count", label: "Đủ điều kiện N_A", unit: "người", decimals: 0 },
-  { key: "registered", label: "Đăng ký nhận suất", unit: "người", decimals: 0 },
-  { key: "used", label: "Thực dùng vốn Cr", unit: "người", decimals: 0 },
-  { key: "spent", label: "Quỹ thực chi (spent)", unit: "USDC", decimals: 4 },
-  { key: "processed", label: "Nợ xử lý (processed)", unit: "USDC", decimals: 4 },
-  { key: "unsafe", label: "Thời gian mất an toàn (unsafe)", unit: "giây", decimals: 4 },
-  { key: "gain", label: "Lợi ích mô hình rút gọn (gain)", unit: "USDC", decimals: 4 },
-  { key: "reverts", label: "Số lượt revert (reverts)", unit: "lượt", decimals: 0 },
+  { key: "budget_b", label: "Ngân sách hỗ trợ", unit: "USDC", decimals: 2 },
+  { key: "cap", label: "Trần hỗ trợ", unit: "USDC", decimals: 4 },
+  { key: "eligible_count", label: "Người đủ điều kiện", unit: "người", decimals: 0 },
+  { key: "registered", label: "Người đăng ký", unit: "người", decimals: 0 },
+  { key: "used", label: "Người dùng vốn Cr", unit: "người", decimals: 0 },
+  { key: "spent", label: "Quỹ đã chi", unit: "USDC", decimals: 4 },
+  { key: "processed", label: "Nợ đã xử lý", unit: "USDC", decimals: 4 },
+  { key: "unsafe", label: "Thời gian mất an toàn", unit: "giây", decimals: 4 },
+  { key: "gain", label: "Lợi ích ròng mô hình", unit: "USDC", decimals: 4 },
+  { key: "reverts", label: "Lượt hoàn tác mô phỏng", unit: "lượt", decimals: 0 },
 ];
 
 function parseCsvRows(text) {
@@ -96,11 +96,11 @@ export default function Survey({ n = 30 }) {
     source: "Chưa nạp dữ liệu",
   });
 
-  useEffect(() => {
-    setAgentCount(n);
-  }, [n]);
-
   const runSurveyApi = async () => {
+    if (!Number.isInteger(Number(agentCount)) || Number(agentCount) < 1 || Number(agentCount) > 30 || agentCount === "") {
+      setNotice("Số người phải là số nguyên từ 1 đến 30.");
+      return;
+    }
     setLoading(true);
     try {
       const all = [];
@@ -242,13 +242,13 @@ export default function Survey({ n = 30 }) {
   return (
     <section className="card stack" style={{ marginBottom: 16 }}>
       <div className="row spread">
-        <h2>Khảo sát đa seed &amp; điều kiện (n = {agentCount} · Kỳ {meta.periodSec} giây)</h2>
+        <h2>Khảo sát đa seed &amp; điều kiện</h2>
         <div className="row">
           <button type="button" className="btn black" onClick={runSurveyApi} disabled={loading}>
             {loading ? "Đang chạy..." : "Chạy khảo sát qua API"}
           </button>
           <button type="button" className="btn" onClick={exportRawCsv} disabled={filteredRows.length === 0}>
-            Xuất CSV ({filteredRows.length})
+            Xuất CSV
           </button>
         </div>
       </div>
@@ -260,13 +260,9 @@ export default function Survey({ n = 30 }) {
       <div className="form">
         <label>
           Số người (n)
-          <input
-            type="number"
-            min={1}
-            max={30}
-            value={agentCount}
-            onChange={(e) => setAgentCount(Number(e.target.value) || 30)}
-          />
+          <input type="number" min={1} max={30} value={agentCount}
+            onChange={(e) => { setAgentCount(e.target.value); setRows([]); }}
+            onBlur={() => { if (!Number.isInteger(Number(agentCount)) || Number(agentCount) < 1 || Number(agentCount) > 30) setAgentCount(n); }} />
         </label>
         <label>
           Seed bắt đầu
@@ -334,7 +330,7 @@ export default function Survey({ n = 30 }) {
               <th style={{ textAlign: "right", padding: 6, borderBottom: "1px solid #d1d5db" }}>Số lượt</th>
               {METRICS.map((m) => (
                 <th key={m.key} style={{ textAlign: "right", padding: 6, borderBottom: "1px solid #d1d5db" }}>
-                  {m.key} ({m.unit})
+                  {m.label} ({m.unit})
                 </th>
               ))}
             </tr>
@@ -370,13 +366,13 @@ export default function Survey({ n = 30 }) {
           <thead>
             <tr>
               <th style={{ textAlign: "left", padding: 6, borderBottom: "1px solid #d1d5db" }}>Điều kiện</th>
-              <th style={{ textAlign: "right", padding: 6, borderBottom: "1px solid #d1d5db" }}>Seed</th>
+              <th style={{ textAlign: "right", padding: 6, borderBottom: "1px solid #d1d5db" }}>Mã lần chạy (seed)</th>
               <th style={{ textAlign: "center", padding: 6, borderBottom: "1px solid #d1d5db" }}>Chính sách</th>
-              <th style={{ textAlign: "right", padding: 6, borderBottom: "1px solid #d1d5db" }}>gas (USDC)</th>
-              <th style={{ textAlign: "right", padding: 6, borderBottom: "1px solid #d1d5db" }}>flash (USDC)</th>
+              <th style={{ textAlign: "right", padding: 6, borderBottom: "1px solid #d1d5db" }}>Chi phí gas (USDC)</th>
+              <th style={{ textAlign: "right", padding: 6, borderBottom: "1px solid #d1d5db" }}>Hạn mức vay nhanh (USDC)</th>
               {METRICS.map((m) => (
                 <th key={m.key} style={{ textAlign: "right", padding: 6, borderBottom: "1px solid #d1d5db" }}>
-                  {m.key} ({m.unit})
+                  {m.label} ({m.unit})
                 </th>
               ))}
             </tr>

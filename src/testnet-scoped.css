@@ -1,16 +1,72 @@
-/* CSS co pham vi: chi tac dong trong panel testnet, khong ghi de style chung. */
-.testnet-panel{max-width:1000px;margin:0 auto;padding:24px;background:white;border-radius:16px;overflow-wrap:anywhere;color:#182436;line-height:1.6}
-.testnet-panel h1{font-size:28px}
-.testnet-panel h2{margin-top:32px;border-top:1px solid #ddd;padding-top:20px}
-.testnet-panel button{padding:10px 16px;margin:6px;border:0;border-radius:8px;background:#1457bb;color:white;cursor:pointer}
-.testnet-panel button:disabled{opacity:.5;cursor:wait}
-.testnet-panel input{padding:10px;border:1px solid #aaa;border-radius:6px;margin:8px}
-.testnet-panel label{display:block}
-.testnet-panel [role=status]{padding:12px;background:#eaf1ff;border-radius:8px}
-.testnet-panel a{color:#1457bb}
-.testnet-scope{max-width:1000px;margin:0 auto 16px;padding:14px 18px;background:#fff7e6;border:1px solid #e0b34d;border-radius:12px;font-size:14px;line-height:1.55}
-.testnet-scope strong{display:block;margin-bottom:4px}
-.testnet-scope p{margin:8px 0}
-.testnet-deployment-nav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.testnet-deployment-nav a{display:inline-block;padding:7px 12px;border:1px solid #1457bb;border-radius:7px;color:#1457bb;text-decoration:none}
-.testnet-deployment-nav a[aria-current="page"]{background:#1457bb;color:white}
+.testnet-scope,.testnet-panel{box-sizing:border-box;max-width:1240px;margin:0 auto;overflow-wrap:anywhere}
+.testnet-scope{display:flex;gap:18px;align-items:center;margin-top:28px;padding:14px 18px;border:1px solid #f4d69e;border-radius:10px;background:#fff4df;color:#643d00;font-size:14px}
+.testnet-scope strong{color:#513000;white-space:nowrap}
+.testnet-panel{margin:18px auto 40px;padding:28px;background:#fff;border:1px solid #e2e8f4;border-radius:18px;box-shadow:0 12px 36px #213d6b0c;color:#101d43;line-height:1.5}
+.tn-heading{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.tn-heading h1{margin:0 0 8px;font-size:clamp(25px,3vw,34px);line-height:1.2;color:#0d1b4d}
+.tn-heading p{margin:0;color:#37466b}
+.tn-contract{display:flex;flex-direction:column;min-width:205px;max-width:290px;padding:11px 15px;border:1px solid #d7e2f5;border-radius:11px;background:#f6f9ff;font-size:12px}
+.tn-contract code{font-weight:700;font-size:12px;color:#102967}
+.tn-wallet{display:flex;align-items:center;gap:0;margin-top:22px;border:1px solid #d4e0f4;border-radius:12px;background:#fff;min-height:70px;padding:10px}
+.tn-wallet>div{display:flex;flex:1;min-width:0;flex-direction:column;padding:0 16px;border-right:1px solid #dbe4f2}
+.tn-wallet>div:first-child{flex:2}
+.tn-wallet>div:last-child{flex:0 0 auto;border:0;padding-right:0}
+.tn-wallet small,.tn-contract small{color:#64748b;font-weight:600}
+.tn-wallet strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.testnet-panel button{border:1px solid #cbd7ed;border-radius:8px;background:#fff;color:#16336b;cursor:pointer;font:inherit;font-weight:700;padding:9px 14px;margin:0}
+.testnet-panel button:hover:not(:disabled){border-color:#1b60ed;background:#eff5ff}
+.testnet-panel button:disabled{opacity:.52;cursor:not-allowed;background:#e6ebf3;color:#5c6680}
+.tn-wallet .tn-connect button{background:#1757e8;color:#fff;border-color:#1757e8}
+.tn-message{margin:14px 0;padding:11px 14px;border:1px solid #d5e7ff;border-radius:9px;background:#eef6ff;color:#174383}
+.testnet-panel [role="alert"]{padding:11px 14px;border-radius:9px;background:#fff3df;color:#794200}
+.tn-state{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 18px}
+.tn-state span{padding:6px 10px;background:#f6f9ff;border:1px solid #e0e8f6;border-radius:20px;font-size:12px}
+.tn-steps{display:flex;gap:12px;margin:22px 0 15px;justify-content:space-between;color:#58698f;font-size:13px;font-weight:600}
+.tn-steps span{display:flex;align-items:center;gap:8px;flex:1}
+.tn-steps b,.tn-number{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:#155af0;color:#fff;font-weight:800}
+.tn-steps b{width:24px;height:24px;font-size:12px}
+.tn-step{display:flex;gap:16px;margin:12px 0;padding:22px;border:1px solid #d6e1f3;border-radius:12px;background:#fff}
+.tn-number{width:34px;height:34px}
+.tn-step-body{min-width:0;flex:1}
+.testnet-panel h2{border:0;padding:0;margin:0 0 4px;color:#102254;font-size:19px}
+.tn-step p,.tn-history p{margin:0 0 14px;color:#526282;font-size:14px}
+.tn-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tn-step label{display:block;max-width:460px;font-size:13px;font-weight:700;color:#26385e}
+.tn-step input{display:block;box-sizing:border-box;width:100%;margin:5px 0 12px;padding:10px 12px;border:1px solid #cbd7e8;border-radius:8px;background:#fbfdff;font:inherit;color:#102254}
+.tn-actions{display:flex;flex-wrap:wrap;gap:9px}
+.tn-actions button{min-width:145px}
+.tn-info{padding:12px;border:1px solid #dbe8f9;border-radius:8px;background:#f1f7ff;font-size:14px}
+.tn-history{margin-top:17px;padding:20px 22px;border:1px solid #d6e1f3;border-radius:12px}
+.tn-history-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.tn-history ol{position:relative;list-style:none;margin:12px 0 0;padding:0}
+.tn-history ol:before{content:"";position:absolute;top:12px;bottom:12px;left:10px;width:2px;background:#9cdec1}
+.tn-history li{position:relative;display:flex;align-items:center;gap:12px;min-height:50px;padding:8px 0;border-bottom:1px solid #e4ebf5}
+.tn-history li:last-child{border-bottom:0}
+.tn-history li>div{flex:1;min-width:0}
+.tn-history li strong,.tn-history li small{display:block}
+.tn-history li small{color:#667795}
+.tn-history-dot{position:relative;z-index:1;display:grid;flex:0 0 22px;place-items:center;width:22px;height:22px;border-radius:50%;background:#e7eef9;color:#53698f;font-size:13px;font-weight:700}
+.tn-history-dot.is-success{background:#25ad6a;color:#fff}
+.tn-history-dot.is-pending{background:#f5c76b;color:#714800}
+.tn-history-dot.is-error{background:#e57272;color:#fff}
+.tn-history time{color:#60718e;font-size:12px;white-space:nowrap}
+.tn-history a{font-size:12px;font-weight:700;color:#1659df;text-decoration:none}
+.tn-history-empty{margin:16px 0 0;padding:16px;background:#f6f9ff;border:1px dashed #cad9f0;border-radius:9px;color:#526584}
+.tn-flow{margin-top:17px;padding:20px 22px;border:1px solid #d6e1f3;border-radius:12px}
+.tn-flow>p{margin:0 0 16px;color:#60718e;font-size:13px}
+.tn-flow ol{list-style:none;margin:0;padding:0}
+.tn-flow li{position:relative;display:flex;align-items:center;gap:14px;min-height:52px;padding:5px 0}
+.tn-flow li:not(:last-child):before{content:"";position:absolute;left:13px;top:36px;bottom:-16px;width:2px;background:#d4dfef}
+.tn-flow li:not(:last-child):after{content:"⌄";position:absolute;left:8px;bottom:-17px;color:#b3c2db;font-size:20px}
+.tn-flow li.tn-flow-done:not(:last-child):before{background:#8cd5ae}
+.tn-flow li.tn-flow-done:not(:last-child):after{color:#25ad6a}
+.tn-flow-number{position:relative;z-index:1;display:grid;flex:0 0 28px;place-items:center;width:28px;height:28px;border:1px solid #b9c8de;border-radius:50%;background:#eef2f8;color:#667795;font-weight:700}
+.tn-flow-done .tn-flow-number{border-color:#25ad6a;background:#25ad6a;color:#fff;box-shadow:0 0 0 4px #e0f6eb}
+.tn-flow-pending .tn-flow-number{border-color:#e5b751;background:#ffe7a8;color:#714800;box-shadow:0 0 0 4px #fff5dc}
+.tn-flow li strong,.tn-flow li small{display:block}
+.tn-flow li strong{color:#586b8a}
+.tn-flow-done strong{color:#102254!important}
+.tn-flow li small{font-size:12px;color:#7889a4}
+.tn-admin{margin-top:20px;padding:14px;border:1px solid #d6e1f3;border-radius:10px}
+@media(max-width:950px){.tn-wallet{flex-wrap:wrap}.tn-wallet>div,.tn-wallet>div:first-child{flex:1 1 40%;padding:8px;border-right:0}.tn-wallet>div:last-child{flex:1 1 100%}.tn-wallet .tn-connect button{width:100%}}
+@media(max-width:760px){.testnet-scope{display:block;margin:14px 12px 0}.testnet-scope strong{display:block;margin-bottom:4px}.testnet-panel{margin:12px;padding:18px}.tn-heading{display:block}.tn-contract{margin-top:16px;max-width:none}.tn-steps{flex-wrap:wrap}.tn-steps span{flex-basis:40%}.tn-step{padding:15px;gap:10px}.tn-fields{grid-template-columns:1fr}.tn-actions button{flex:1}.tn-history li{align-items:flex-start;flex-wrap:wrap}}
