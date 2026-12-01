@@ -15,12 +15,17 @@ class Agent:
     borrowed_cb: float = 0
     borrowed_cr: float = 0
     experience: dict = field(default_factory=dict)
+    enable_prob_learning: bool = False
 
     def success_probability(self, source, prior):
+        if not self.enable_prob_learning:
+            return prior
         successes, trials = self.experience.get(source, (0, 0))
         return (prior * 2 + successes) / (2 + trials)
 
     def record_attempt(self, source, success):
+        if not self.enable_prob_learning:
+            return
         wins, trials = self.experience.get(source, (0, 0))
         self.experience[source] = (wins + int(success), trials + 1)
 

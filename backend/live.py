@@ -12,8 +12,8 @@ class Market:
         self.seed = seed
         self.simultaneous = simultaneous
         self.network = [Random(f"{seed}:L{i+1:02}") for i in range(n)]
-        self.reaction = [Random(f"{seed}:reaction:L{i+1:02}").uniform(.9, 1.1)
-                         for i in range(n)]
+        # Bộ khảo sát chuẩn: phản ứng cố định, độ trễ truyền vẫn theo seed.
+        self.reaction = [1.0] * n
         self.gas = gas
         self.price = 2000
         self.collateral, self.debt = collateral, debt
